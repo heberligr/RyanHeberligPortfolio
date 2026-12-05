@@ -134,13 +134,13 @@ Recommended sizes (not required, just keeps file sizes reasonable):
 ## Adding your résumé
 
 Put your résumé PDF in this same folder and name it exactly
-`resume.pdf`. The "Download as PDF" button on `resume.html` already
-points to `resume.pdf`, so nothing else needs to change once the
+`Ryan-Heberlig-Resume.pdf`. The "Download as PDF" button on `resume.html` already
+points to `Ryan-Heberlig-Resume.pdf`, so nothing else needs to change once the
 file is there.
 
 If you'd rather link to an external résumé (e.g. Google Drive or
 LinkedIn) instead, open `resume.html`, find the `<a>` tag with
-`href="resume.pdf"`, and replace that `href` with your external link.
+`href="Ryan-Heberlig-Resume.pdf"`, and replace that `href` with your external link.
 
 ## Adding a new project page
 
