@@ -1234,12 +1234,28 @@ kbd {
 .seg [role="tab"]:hover { color: var(--ink); background: var(--surface-2); }
 .seg [role="tab"][aria-selected="true"] { background: var(--ink); color: var(--bg); }
 html:not(.js) .seg { display: none; }
+@media (max-width: 600px) { .seg { flex-wrap: wrap; border-radius: 20px; } }
 [role="tabpanel"][hidden] { display: none; }
 [role="tabpanel"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 8px; border-radius: var(--r-sm); }
 .tab-enter { animation: tab-in var(--med) var(--ease-out); }
 @keyframes tab-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .step img.is-cad { padding: 14px; }
 .step img.is-photo { object-fit: cover; }
+/* single-concept tab panel: diagram + write-up */
+.concept { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 16px; align-items: stretch; }
+.concept > .chart { margin: 0; }
+.concept-text { display: flex; flex-direction: column; gap: 12px; padding: 24px 26px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); }
+.concept-text > .mono { color: var(--accent-ink); }
+.concept-text h3 { font-size: 1.15rem; }
+.concept-text p { color: var(--ink-2); font-size: 15px; }
+.concept-text .bad { width: fit-content; }
+.concept-photo { display: grid; grid-template-columns: 120px 1fr; align-items: center; gap: 14px; margin: auto 0 0; padding-top: 16px; border-top: 1px solid var(--line); }
+.concept-photo img { width: 120px; aspect-ratio: 1; object-fit: cover; border-radius: var(--r-sm); border: 1px solid var(--line); cursor: zoom-in; transition: transform var(--fast) var(--ease), border-color var(--fast) var(--ease); }
+.concept-photo img:hover { transform: translateY(-2px); border-color: var(--line-3); }
+.concept-photo figcaption { font-size: 14px; color: var(--ink-2); }
+.anim-frame--concept video { aspect-ratio: 760 / 470; }
+.tab-jump { display: flex; width: fit-content; text-align: left; margin-top: 10px; padding: 0; border: 0; background: none; color: var(--accent-ink); font: inherit; font-size: 13.5px; font-weight: 500; cursor: pointer; }
+.tab-jump:hover { text-decoration: underline; text-underline-offset: 3px; }
 /* flat side-profile CAD (e.g. key revisions) gets a shorter frame */
 .timeline--flat .step img { aspect-ratio: 5 / 2; }
 
@@ -1635,7 +1651,7 @@ img.is-loading {
 }
 
 @media (max-width: 900px) {
-  .visual-pair { grid-template-columns: 1fr; }
+  .visual-pair, .concept { grid-template-columns: 1fr; }
   .anim-card .anim-frame { max-width: 380px; margin: 0 auto; width: 100%; }
   .anim-card .anim-frame--wide { max-width: none; }
   .entry { grid-template-columns: 1fr; gap: 24px; }
