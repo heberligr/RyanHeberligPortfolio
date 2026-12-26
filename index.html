@@ -5,26 +5,39 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ryan Heberlig — Mechanical Engineer</title>
   <meta name="description" content="Mechanical engineering portfolio of Ryan Heberlig, Northeastern University — product design, manufacturing systems, and rapid prototyping.">
-  <meta name="theme-color" content="#0F1114">
-  <link rel="stylesheet" href="style.css?v=12">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0B0D10">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="style.css?v=15">
 </head>
 <body data-page="home">
 
-  <!-- NAV BAR (identical on every page) -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- NAV BAR (identical on every page; main.js highlights the current link) -->
   <header class="site-nav">
-    <div class="wrap">
-      <a href="index.html" class="brand">Ryan Heberlig<span>.</span></a>
-      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">MENU</button>
-      <nav>
-        <ul class="nav-links">
+    <div class="wrap nav-inner">
+      <a href="index.html" class="brand" aria-label="Ryan Heberlig, home"><span class="brand-mark" aria-hidden="true">RH</span><span class="brand-name">Ryan Heberlig</span></a>
+      <nav class="nav-main" aria-label="Primary">
+        <ul class="nav-links" id="nav-links">
           <li><a href="index.html" data-page="home">Work</a></li>
           <li><a href="projects.html" data-page="projects">Projects</a></li>
           <li><a href="index.html#experience">Experience</a></li>
           <li><a href="resume.html" data-page="resume" class="nav-cta">Résumé</a></li>
         </ul>
       </nav>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn search-btn" data-cmdk-open aria-label="Search the site" data-tip="Search (⌘K)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="search-label">Search</span><span class="kbd">⌘K</span></button>
+        <button type="button" class="icon-btn nav-toggle" aria-controls="nav-links" aria-expanded="false" aria-label="Open menu"><svg class="icon i-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="icon i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
     </div>
   </header>
+
+  <main id="main">
 
   <!-- =========================================================
        INTRO
@@ -33,20 +46,29 @@
        ========================================================= -->
   <section class="hero">
     <div class="wrap">
-      <div>
+      <div class="hero-enter">
         <span class="avail">Seeking summer internships</span>
-        <h1>Designing, building &amp; testing mechanical systems.</h1>
+        <h1>Designing, building &amp; testing <span class="hl">mechanical systems.</span></h1>
         <p class="sub">
           <b>3rd-year Mechanical Engineering student at Northeastern.</b> Product design,
           manufacturing systems, and rapid prototyping — from CAD to a working part on the shop floor.
         </p>
         <div class="actions">
-          <a href="#work" class="btn btn-primary">View selected work</a>
-          <a href="Ryan-Heberlig-Resume.pdf" class="btn btn-line" target="_blank" rel="noopener">Download résumé</a>
+          <a href="#work" class="btn btn-primary">View selected work <svg class="icon icon--nudge" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="Ryan-Heberlig-Resume.pdf" class="btn btn-line" target="_blank" rel="noopener"><svg class="icon icon--drop" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg> Résumé</a>
+          <div class="menu-wrap">
+            <button type="button" class="btn btn-line" data-menu-trigger aria-haspopup="true" aria-expanded="false" aria-controls="contact-menu">Contact <svg class="icon icon--sm chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="menu" id="contact-menu">
+              <a class="menu-item" href="mailto:heberlig.r@northeastern.edu"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> Send an email</a>
+              <button type="button" class="menu-item" data-copy="email"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Copy email address</button>
+              <div class="menu-sep" role="separator"></div>
+              <a class="menu-item" href="https://www.linkedin.com/in/ryanheberlig/" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg> LinkedIn <span class="menu-hint">↗</span></a>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="view">
-        <img src="headshot.jpg" alt="Portrait of Ryan Heberlig">
+      <div class="view hero-enter-late">
+        <img src="headshot.jpg" alt="Portrait of Ryan Heberlig" width="500" height="482" fetchpriority="high">
         <span class="mono tag">View A — R. Heberlig · Boston, MA</span>
       </div>
     </div>
@@ -56,9 +78,9 @@
        the .src line under each says where the number comes from. -->
   <section class="stats">
     <div class="wrap">
-      <div class="stat"><div class="n">3.92</div><span class="mono">GPA · Dean's List</span><span class="src">Northeastern University</span></div>
-      <div class="stat"><div class="n">18</div><span class="mono">Fixtures &amp; tools designed</span><span class="src">Amphenol PCD co-op</span></div>
-      <div class="stat"><div class="n"><em>−89%</em></div><span class="mono">Diode bend + press time</span><span class="src">Amphenol PCD · bending system redesign</span></div>
+      <div class="stat"><div class="n" data-count="3.92" data-decimals="2">3.92</div><span class="mono">GPA · Dean's List</span><span class="src">Northeastern University</span></div>
+      <div class="stat"><div class="n" data-count="18">18</div><span class="mono">Fixtures &amp; tools designed</span><span class="src">Amphenol PCD co-op</span></div>
+      <div class="stat"><div class="n"><em data-count="89" data-prefix="−" data-suffix="%">−89%</em></div><span class="mono">Diode bend + press time</span><span class="src">Amphenol PCD · bending system redesign</span></div>
       <div class="stat"><div class="n">CSWA</div><span class="mono">+ Lean Six Sigma Green Belt</span><span class="src">Certifications</span></div>
     </div>
   </section>
@@ -73,12 +95,12 @@
        ========================================================= -->
   <section class="sec" id="work">
     <div class="wrap">
-      <div class="sec-head"><span class="mono">01</span><h2>Selected work</h2><span class="dim"></span><span class="mono">6 projects</span></div>
+      <div class="sec-head"><span class="mono">01</span><h2>Selected work</h2><span class="dim"></span><a class="sec-link" href="projects.html">All 7 projects <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
 
       <div class="bento">
         <a href="project-01.html" class="tile t-big">
           <span class="num">01 / AMPHENOL PCD</span>
-          <img src="RacewayFinal.JPG" alt="Raceway power distribution system installed on a low-pressure molding station">
+          <img loading="lazy" decoding="async" src="RacewayFinal.JPG" alt="Raceway power distribution system installed on a low-pressure molding station">
           <div class="meta">
             <span class="metric">0 downtime · +25% capacity</span>
             <h3>Raceway Power Distribution System</h3>
@@ -96,34 +118,43 @@
         </a>
         <a href="project-02.html" class="tile t-wide">
           <span class="num">03 / FORGE</span>
-          <img src="tactility-thumb.jpg" alt="Assembled Tactility Braille e-reader held in hand" style="object-position: center 88%">
+          <img loading="lazy" decoding="async" src="tactility-thumb.jpg" alt="Assembled Tactility Braille e-reader held in hand" style="object-position: center 88%">
           <div class="meta">
             <span class="metric">6-pin Braille actuator</span>
             <h3>Tactility Braille E-Reader</h3>
             <span class="mono org">Onshape · SLA/FDM</span>
           </div>
         </a>
-        <a href="project-03.html" class="tile t-wide">
-          <span class="num">04 / CORNERSTONE</span>
-          <img src="punch-thumb.jpg" alt="Punching strength tester rig with punch target and LCD readout" style="object-position: center 60%">
+        <a href="project-07.html" class="tile t-wide t-cad">
+          <span class="num">04 / NER</span>
+          <img loading="lazy" decoding="async" src="ner-jig-full.png" alt="CAD render of the race car chassis on the fixture table with the front suspension jig">
+          <div class="meta">
+            <span class="metric">ARB study + jig</span>
+            <h3>Northeastern Electric Racing</h3>
+            <span class="mono org">MATLAB · SolidWorks · Jig design</span>
+          </div>
+        </a>
+        <a href="project-03.html" class="tile t-tall">
+          <span class="num">05 / CORNERSTONE</span>
+          <img loading="lazy" decoding="async" src="punch-thumb.jpg" alt="Punching strength tester rig with punch target and LCD readout" style="object-position: center 60%">
           <div class="meta">
             <span class="metric">450+ N rated</span>
             <h3>Punching Strength Tester</h3>
             <span class="mono org">SolidWorks · Arduino / C++</span>
           </div>
         </a>
-        <a href="project-06.html" class="tile t-wide t-cad">
-          <span class="num">05 / GENERATE</span>
-          <img src="pill-hero.png" alt="CAD render of the Affectrum Vault travel unit, showing the eight-compartment dose disk in its housing">
+        <a href="project-06.html" class="tile t-tall t-cad">
+          <span class="num">06 / GENERATE</span>
+          <img loading="lazy" decoding="async" src="pill-hero.png" alt="CAD render of the Affectrum Vault travel unit, showing the eight-compartment dose disk in its housing">
           <div class="meta">
             <span class="metric metric--wip">● In progress</span>
             <h3>Affectrum Vault</h3>
             <span class="mono org">Onshape · Mechanism design · Sensors</span>
           </div>
         </a>
-        <a href="project-04.html" class="tile t-wide t-cad">
-          <span class="num">06 / PERSONAL</span>
-          <img src="nerf-thumb.png" alt="Cutaway CAD view of a spring-piston blaster mechanism">
+        <a href="project-04.html" class="tile t-tall t-cad">
+          <span class="num">07 / PERSONAL</span>
+          <img loading="lazy" decoding="async" src="nerf-thumb.png" alt="Cutaway CAD view of a spring-piston blaster mechanism">
           <div class="meta">
             <span class="metric metric--wip">● In progress</span>
             <h3>DIY Nerf Gun</h3>
@@ -146,24 +177,34 @@
         <div class="xp-row"><span class="mono">Sep 2026 – Now</span><h3>Generate Product Development Studio</h3><p>Hardware Engineer — single-motor rotary indexing mechanism for an automated pill dispenser</p><span class="mono r">Boston, MA</span></div>
         <div class="xp-row"><span class="mono">Jan – Jun 2026</span><h3>Amphenol PCD</h3><p>Manufacturing Engineering Co-Op — 18 machined production fixtures &amp; tools, plus a laser-marking rollout across 7 product lines</p><span class="mono r">Beverly, MA</span></div>
         <div class="xp-row"><span class="mono">Feb – Apr 2026</span><h3>Forge Product Lab</h3><p>Hardware Team Member — six-pin Braille cell actuation mechanism</p><span class="mono r">Boston, MA</span></div>
-        <div class="xp-row"><span class="mono">Sep 2024 – Dec 2025</span><h3>Northeastern Electric Racing</h3><p>Front anti-roll bar design; FEA part optimization cutting weight up to 60%</p><span class="mono r">Boston, MA</span></div>
+        <div class="xp-row"><span class="mono">Sep 2024 – Dec 2025</span><h3>Northeastern Electric Racing</h3><p>Front anti-roll bar feasibility study; front suspension mount jig plates &amp; tabs</p><span class="mono r">Boston, MA</span></div>
       </div>
     </div>
   </section>
+
+  </main>
 
   <!-- TITLE-BLOCK FOOTER (styled like an engineering drawing's title block) -->
   <footer class="site-footer">
     <div class="wrap">
       <div class="tb">
         <div><span class="mono">Drawn by</span><span class="name">Ryan Heberlig</span></div>
-        <div><span class="mono">Email</span><a class="v" href="mailto:heberlig.r@northeastern.edu">heberlig.r@northeastern.edu</a></div>
+        <div><span class="mono">Email</span><div class="tb-row"><a class="v" href="mailto:heberlig.r@northeastern.edu">heberlig.r@northeastern.edu</a><button type="button" class="icon-btn icon-btn--bare" data-copy="email" aria-label="Copy email address" data-tip="Copy email"><svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button></div></div>
         <div><span class="mono">LinkedIn</span><a class="v" href="https://www.linkedin.com/in/ryanheberlig/" target="_blank" rel="noopener">/in/ryanheberlig</a></div>
         <div><span class="mono">Sheet</span><span class="v">Home · Rev 2026</span></div>
       </div>
-      <p class="mono fine">&copy; 2026 Ryan Heberlig · Boston, MA</p>
+      <div class="footer-bottom">
+        <p class="mono fine">&copy; 2026 Ryan Heberlig · Boston, MA</p>
+        <ul class="footer-links">
+          <li><a href="index.html">Work</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="resume.html">Résumé</a></li>
+          <li><button type="button" class="text-btn" data-scroll-top>Back to top <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></li>
+        </ul>
+      </div>
     </div>
   </footer>
 
-  <script src="main.js"></script>
+  <script src="main.js?v=15" defer></script>
 </body>
 </html>

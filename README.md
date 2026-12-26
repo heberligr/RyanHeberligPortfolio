@@ -15,7 +15,8 @@ project-template.html   Blank template — duplicate this for new projects
 project-01.html         Sample project page (edit or delete)
 project-02.html         Sample project page (edit or delete)
 style.css               All styling — one file, heavily commented
-main.js                 Mobile nav toggle + active-link highlight
+main.js                 Theme toggle, nav, search (⌘K), project filters, lightbox, toasts
+favicon.svg             Browser tab icon
 .nojekyll               Tells GitHub Pages to serve the site as-is
 .gitignore              Ignores OS/editor junk files
 ```
@@ -152,26 +153,46 @@ everywhere consistently:
    (role/tools/timeline/team), overview text, and images. Update the
    "prev / next" links at the bottom to connect it to the projects
    next to it in your list.
-2. Open `index.html`, duplicate one `<article class="case">` block
-   in the "Projects" section, and point its links at your new file.
-   Update the image, title, summary, and Role / Organization / Skills
-   details. Rows alternate image sides automatically.
-3. Open `projects.html`, duplicate one `<article class="project-entry">`
-   block, point it (and its thumbnail) at the same new file, and write
-   the paragraph summary.
+2. Open `index.html`, duplicate one `<a class="tile">` block in the
+   "Selected work" grid and point it at your new file. Size classes
+   (`t-big`, `t-tall`, `t-wide`, `t-full`) are explained in
+   `style.css` section 9; add `t-cad` when the image is a CAD render.
+   Update the "All N projects" count in that section's header.
+3. Open `projects.html`, duplicate one `<article class="entry">`
+   block, point it at the same file, and write the summary. Set its
+   two attributes so search, filtering and sorting work:
+   - `data-category`: `industry`, `team`, `coursework` or `personal`
+   - `data-date`: year and month as `YYYY-MM` (used by "Newest first")
+
+   The ⌘K search reads `projects.html`, so new projects appear there
+   automatically.
 
 No rebuild step needed for any of this — just save and refresh the
 browser (or push to GitHub if you're viewing the live site).
 
 ## Editing styles (colors, fonts, spacing)
 
-Everything is controlled from the top of `style.css`, inside the
-`:root { ... }` block. Change a value there (a color hex code, a
-font name, a spacing size) and it updates across every page, since
-all pages share this one stylesheet.
+Everything is controlled from the top of `style.css` (section 1,
+"Design tokens"). `:root { ... }` holds the colors for the site's dark theme. After editing `style.css` or
+`main.js`, bump the `?v=` number where each page links them so
+browsers load the new copy.
+
+### Built-in interactions
+
+- **Search**: ⌘K / Ctrl+K (or `/`) opens a search over projects,
+  pages and quick actions (copy email, LinkedIn).
+- **Projects page**: search box, category chips and sort menu. The
+  current filters are kept in the URL, so a filtered view can be
+  shared.
+- **Copy email**: any `<button data-copy="email">` copies the address
+  from the page's `mailto:` link and shows a confirmation toast.
+- **Gallery**: images inside `.gallery-grid` open in a lightbox
+  (arrow keys, swipe, Esc).
+- Motion respects the visitor's "reduce motion" setting.
 
 ## Editing the nav bar or footer
 
 The nav bar and the footer are repeated at the top/bottom of every
-page: Home, Projects, and Résumé. If you add another top-level page
-later, update the `<nav>` block on every page to match.
+page. If you add another top-level page later, update the `<nav>`
+block and the footer links on every page to match, and add it to the
+`PAGES` list in `main.js` (section 9) so it shows up in search.

@@ -5,33 +5,46 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Affectrum Vault: Rotary Indexing Mechanism — Ryan Heberlig</title>
   <meta name="description" content="Designing a compact, single-motor rotary mechanism that stores and presents individual pill doses for the travel unit of an app-connected pill dispenser.">
-  <meta name="theme-color" content="#0F1114">
-  <link rel="stylesheet" href="style.css?v=12">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0B0D10">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="style.css?v=15">
 </head>
 <body data-page="projects" class="project-page">
 
-  <!-- NAV BAR (identical on every page) -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- NAV BAR (identical on every page; main.js highlights the current link) -->
   <header class="site-nav">
-    <div class="wrap">
-      <a href="index.html" class="brand">Ryan Heberlig<span>.</span></a>
-      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">MENU</button>
-      <nav>
-        <ul class="nav-links">
+    <div class="wrap nav-inner">
+      <a href="index.html" class="brand" aria-label="Ryan Heberlig, home"><span class="brand-mark" aria-hidden="true">RH</span><span class="brand-name">Ryan Heberlig</span></a>
+      <nav class="nav-main" aria-label="Primary">
+        <ul class="nav-links" id="nav-links">
           <li><a href="index.html" data-page="home">Work</a></li>
           <li><a href="projects.html" data-page="projects">Projects</a></li>
           <li><a href="index.html#experience">Experience</a></li>
           <li><a href="resume.html" data-page="resume" class="nav-cta">Résumé</a></li>
         </ul>
       </nav>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn search-btn" data-cmdk-open aria-label="Search the site" data-tip="Search (⌘K)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="search-label">Search</span><span class="kbd">⌘K</span></button>
+        <button type="button" class="icon-btn nav-toggle" aria-controls="nav-links" aria-expanded="false" aria-label="Open menu"><svg class="icon i-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="icon i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
     </div>
   </header>
+
+  <main id="main">
 
   <!-- =========================================================
        PROJECT HEADER + SPEC BOX
        ========================================================= -->
   <section class="p-hero grid-paper">
     <div class="wrap">
-      <p class="mono crumbs"><a href="projects.html">← Projects</a> &nbsp;/&nbsp; Project 05</p>
+      <p class="mono crumbs"><a href="projects.html">← Projects</a> &nbsp;/&nbsp; Project 06</p>
       <h1>Affectrum Vault: Rotary Indexing Mechanism</h1>
       <p class="sub">Designing a compact, single-motor rotary mechanism that stores and presents individual pill doses for the travel unit of an app-connected pill dispenser.</p>
       <div class="spec"><div><span class="mono">Role</span><div class="v">Hardware Engineer</div></div><div><span class="mono">Team</span><div class="v">Generate Product Development Studio · Hardware</div></div><div><span class="mono">Status</span><div class="v">● In progress · Prototyping</div></div><div><span class="mono">Date</span><div class="v">Sep 2026 – Present</div></div></div>
@@ -41,7 +54,7 @@
   <!-- MAIN PHOTO / DEMO VIDEO (one item with p-media--single; remove that class to put two side by side) -->
   <section class="p-media p-media--single">
     <div class="wrap">
-      <img src="pill-hero.png" class="is-cad" alt="CAD render of the travel unit, showing the eight-compartment dose disk inside its housing">
+      <img loading="lazy" decoding="async" src="pill-hero.png" class="is-cad" alt="CAD render of the travel unit, showing the eight-compartment dose disk inside its housing">
     </div>
   </section>
 
@@ -149,9 +162,9 @@
     <div class="wrap">
       <div class="sec-head"><span class="mono">06</span><h2>Gallery</h2><span class="dim"></span></div>
       <div class="figs gallery-grid">
-        <figure><img src="pill-gallery-housing.png" class="is-cad" alt="CAD render of the housing with the motor mount on top and mounting tabs around the edge"><figcaption><span class="mono">Fig. 1</span>CAD render of the housing and motor mount</figcaption></figure>
-        <figure><img src="pill-gallery-loadcell.png" class="is-cad" alt="CAD view of the housing floor showing the TAL221 load cell and the 6800 bearing at the center"><figcaption><span class="mono">Fig. 2</span>Load cell layout and the 6800 bearing at the shaft</figcaption></figure>
-        <figure><img src="pill-prototype.jpg" alt="3D-printed eight-compartment dose disk seated in its housing, with sensor wiring leads"><figcaption><span class="mono">Fig. 3</span>Printed PLA dose disk in its housing</figcaption></figure>
+        <figure><img loading="lazy" decoding="async" src="pill-gallery-housing.png" class="is-cad" alt="CAD render of the housing with the motor mount on top and mounting tabs around the edge"><figcaption><span class="mono">Fig. 1</span>CAD render of the housing and motor mount</figcaption></figure>
+        <figure><img loading="lazy" decoding="async" src="pill-gallery-loadcell.png" class="is-cad" alt="CAD view of the housing floor showing the TAL221 load cell and the 6800 bearing at the center"><figcaption><span class="mono">Fig. 2</span>Load cell layout and the 6800 bearing at the shaft</figcaption></figure>
+        <figure><img loading="lazy" decoding="async" src="pill-prototype.jpg" alt="3D-printed eight-compartment dose disk seated in its housing, with sensor wiring leads"><figcaption><span class="mono">Fig. 3</span>Printed PLA dose disk in its housing</figcaption></figure>
       </div>
     </div>
   </section>
@@ -170,25 +183,35 @@
   <section class="sec sec--tight">
     <div class="wrap">
       <nav class="pager">
-        <a href="project-03.html"><span class="mono">← Previous · 04</span>Punching Strength Tester</a>
-        <a href="project-04.html"><span class="mono">Next · 06 →</span>DIY Nerf Gun</a>
+        <a href="project-03.html"><span class="mono">← Previous · 05</span>Punching Strength Tester</a>
+        <a href="project-04.html"><span class="mono">Next · 07 →</span>DIY Nerf Gun</a>
       </nav>
     </div>
   </section>
+
+  </main>
 
   <!-- TITLE-BLOCK FOOTER (styled like an engineering drawing's title block) -->
   <footer class="site-footer">
     <div class="wrap">
       <div class="tb">
         <div><span class="mono">Drawn by</span><span class="name">Ryan Heberlig</span></div>
-        <div><span class="mono">Email</span><a class="v" href="mailto:heberlig.r@northeastern.edu">heberlig.r@northeastern.edu</a></div>
+        <div><span class="mono">Email</span><div class="tb-row"><a class="v" href="mailto:heberlig.r@northeastern.edu">heberlig.r@northeastern.edu</a><button type="button" class="icon-btn icon-btn--bare" data-copy="email" aria-label="Copy email address" data-tip="Copy email"><svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button></div></div>
         <div><span class="mono">LinkedIn</span><a class="v" href="https://www.linkedin.com/in/ryanheberlig/" target="_blank" rel="noopener">/in/ryanheberlig</a></div>
-        <div><span class="mono">Sheet</span><span class="v">05 of 06 · Rev 2026</span></div>
+        <div><span class="mono">Sheet</span><span class="v">06 of 07 · Rev 2026</span></div>
       </div>
-      <p class="mono fine">&copy; 2026 Ryan Heberlig · Boston, MA</p>
+      <div class="footer-bottom">
+        <p class="mono fine">&copy; 2026 Ryan Heberlig · Boston, MA</p>
+        <ul class="footer-links">
+          <li><a href="index.html">Work</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="resume.html">Résumé</a></li>
+          <li><button type="button" class="text-btn" data-scroll-top>Back to top <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></li>
+        </ul>
+      </div>
     </div>
   </footer>
 
-  <script src="main.js"></script>
+  <script src="main.js?v=15" defer></script>
 </body>
 </html>
