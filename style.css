@@ -1058,6 +1058,32 @@ kbd {
 .fixture .par { margin-top: 20px; }
 .fixture .par p { margin-top: 8px; }
 .fixture > .prose { margin-top: 12px; }
+/* animated diagram inside a fixture card */
+.fixture-anim {
+  display: grid;
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  align-items: center;
+  gap: 18px 32px;
+  margin: 20px 0 0;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--surface);
+}
+.fixture-anim .anim-frame { position: relative; }
+.fixture-anim video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 520 / 500;
+  border-radius: var(--r-sm);
+  background: #1B1B1B;
+  border: 1px solid var(--line);
+  cursor: pointer;
+}
+.fixture-anim figcaption { font-size: 15px; color: var(--ink-2); max-width: 46ch; }
+.fixture-anim figcaption .mono { display: block; color: var(--accent-ink); margin-bottom: 8px; }
+.loop-toggle { position: absolute; right: 10px; bottom: 10px; background: var(--glass); backdrop-filter: blur(8px); }
 .note { margin-top: 24px; display: flex; align-items: center; gap: 8px; }
 
 /* requirements list */
@@ -1685,7 +1711,7 @@ img.is-loading {
   .p-media--single img { height: auto; }
   .p-media--single video { height: 480px; }
 
-  .par, .timeline, .figs { grid-template-columns: 1fr; }
+  .par, .timeline, .figs, .fixture-anim { grid-template-columns: 1fr; }
   .chart { padding: 20px; }
   .chart-row, .chart-axis { grid-template-columns: 1fr 52px; gap: 6px 12px; }
   .chart-row .label { grid-column: 1 / -1; }

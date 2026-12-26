@@ -29,6 +29,8 @@
   /* ---------- 1. Helpers ---------- */
   var ICONS = {
     check: '<path d="m5 12 5 5L20 7"/>',
+    pause: '<path d="M9 5v14M15 5v14"/>',
+    play: '<path d="M8 5.5v13l10.5-6.5Z"/>',
     x: '<path d="M6 6l12 12M18 6 6 18"/>',
     left: '<path d="m15 6-6 6 6 6"/>',
     right: '<path d="m9 6 6 6-6 6"/>',
@@ -272,6 +274,30 @@
     var done = function () { img.classList.remove('is-loading'); };
     img.addEventListener('load', done, { once: true });
     img.addEventListener('error', done, { once: true });
+  });
+
+  /* ---------- Looping animations (video[data-loop]) ---------- */
+  // Muted looping clips get a pause/play button (needed for anything
+  // that moves for more than 5 s) and stay paused for visitors who
+  // ask for reduced motion.
+  document.querySelectorAll('video[data-loop]').forEach(function (v) {
+    var wrap = v.parentNode;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'icon-btn loop-toggle';
+    wrap.appendChild(btn);
+    function sync() {
+      var paused = v.paused;
+      btn.innerHTML = icon(paused ? 'play' : 'pause');
+      btn.setAttribute('aria-label', paused ? 'Play animation' : 'Pause animation');
+    }
+    btn.addEventListener('click', function () { if (v.paused) v.play(); else v.pause(); });
+    v.addEventListener('click', function () { btn.click(); });
+    v.addEventListener('play', sync);
+    v.addEventListener('pause', sync);
+    if (reduceMotion.matches) { v.removeAttribute('autoplay'); v.pause(); }
+    else { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    sync();
   });
 
   /* ---------- Tabs (e.g. design iterations) ---------- */
