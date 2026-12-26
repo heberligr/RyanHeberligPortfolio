@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">
-  <link rel="stylesheet" href="style.css?v=18">
+  <link rel="stylesheet" href="style.css?v=19">
 </head>
 <body data-page="projects" class="project-page">
 
@@ -58,27 +58,6 @@
   <section class="sec">
     <div class="wrap">
       <div class="numbers"><div><div class="n">18</div><p>Machined production fixtures &amp; tools designed</p></div><div><div class="n">−89%</div><p>Diode bending + pressing: ~3 min → ~20 s</p></div><div><div class="n">5</div><p>Contacts pressed at once, −15% total process time</p></div><div><div class="n">1</div><p>Universal clamp plate for 3 fixture sets</p></div></div>
-
-      <!-- CHART: before/after process time. Bar widths are set with --w as a share of the longest bar. -->
-      <div class="visual-pair">
-      <figure class="chart" aria-labelledby="chart-title">
-        <div class="chart-head"><h3 id="chart-title">Diode bend + press time per part</h3><span class="chart-delta">−89%</span></div>
-        <div class="chart-rows">
-          <div class="chart-row"><span class="label">Before · manual pliers</span><div class="chart-track"><span class="chart-bar" style="--w:100%" tabindex="0" data-tip="About 3 minutes per part" aria-label="Before: about 180 seconds per part"></span></div><span class="value">~180 s</span></div>
-          <div class="chart-row"><span class="label">After · pneumatic system</span><div class="chart-track"><span class="chart-bar chart-bar--accent" style="--w:11.1%" tabindex="0" data-tip="About 20 seconds per part" aria-label="After: about 20 seconds per part"></span></div><span class="value">~20 s</span></div>
-        </div>
-        <div class="chart-axis" aria-hidden="true"><span></span><div class="ticks"><span>0</span><span>60 s</span><span>120 s</span><span>180 s</span></div><span></span></div>
-        <figcaption class="chart-foot">Approximate cycle time per diode, before and after the bending and pressing system redesign.</figcaption>
-      </figure>
-
-      <!-- ANIMATION: generic, illustrative bend-and-press diagram (not the production design). -->
-      <figure class="chart anim-card" aria-labelledby="anim-title">
-        <div class="chart-head"><h3 id="anim-title">Bend + press cycle</h3><span class="chart-delta anim-tag">Illustrative</span></div>
-        <div class="anim-frame"><video data-loop src="amphenol-diode-bend.mp4" poster="amphenol-diode-bend-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Animation of a generic bend-and-press cycle: a rotary arm wraps a lead around a pivot, then a press comes down"></video></div>
-        <figcaption class="chart-foot">A generic version of the concept: a rotary arm wraps the lead around a pivot, then a press seats the part. Simplified; not the actual production design.</figcaption>
-      </figure>
-      </div>
-
     </div>
   </section>
 
@@ -105,6 +84,25 @@
         <article class="fixture">
           <div class="fixture-head"><span class="mono">F-01</span><h3>Pneumatic diode bending &amp; pressing system</h3><span class="metric">3 min → 20 s · −89%</span></div>
           <div class="par"><div><span class="mono">Problem</span><p>Diodes went through a multistep, largely manual process: their leads were bent, but to the wrong shape, and then pressed into their housings by hand with pliers. Each part took around 3 minutes.</p></div><div><span class="mono">Design</span><p>Redesigned the whole system rather than patching one step: a rotary bending stage and a pneumatic press now work together as a single operation. The leads are bent to exactly match the part geometry, then pressed straight into the housing.</p></div><div><span class="mono">Result</span><p>A roughly 3-minute process became a roughly 20-second one, an 89% reduction, with leads bent to the correct geometry before pressing.</p></div></div>
+          <!-- CHART: before/after process time. Bar widths are set with --w as a share of the longest bar. -->
+          <div class="visual-pair">
+          <figure class="chart" aria-labelledby="chart-title">
+            <div class="chart-head"><h3 id="chart-title">Diode bend + press time per part</h3><span class="chart-delta">−89%</span></div>
+            <div class="chart-rows">
+              <div class="chart-row"><span class="label">Before · manual pliers</span><div class="chart-track"><span class="chart-bar" style="--w:100%" tabindex="0" data-tip="About 3 minutes per part" aria-label="Before: about 180 seconds per part"></span></div><span class="value">~180 s</span></div>
+              <div class="chart-row"><span class="label">After · pneumatic system</span><div class="chart-track"><span class="chart-bar chart-bar--accent" style="--w:11.1%" tabindex="0" data-tip="About 20 seconds per part" aria-label="After: about 20 seconds per part"></span></div><span class="value">~20 s</span></div>
+            </div>
+            <div class="chart-axis" aria-hidden="true"><span></span><div class="ticks"><span>0</span><span>60 s</span><span>120 s</span><span>180 s</span></div><span></span></div>
+            <figcaption class="chart-foot">Approximate cycle time per diode, before and after the bending and pressing system redesign.</figcaption>
+          </figure>
+
+          <!-- ANIMATION: generic, illustrative bend-and-press diagram (not the production design). -->
+          <figure class="chart anim-card" aria-labelledby="anim-title">
+            <div class="chart-head"><h3 id="anim-title">Bend + press cycle</h3><span class="chart-delta anim-tag">Illustrative</span></div>
+            <div class="anim-frame"><video data-loop src="amphenol-diode-bend.mp4" poster="amphenol-diode-bend-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Animation of a generic bend-and-press cycle: a rotary arm wraps a lead around a pivot, then a press comes down"></video></div>
+            <figcaption class="chart-foot">A generic version of the concept: a rotary arm wraps the lead around a pivot, then a press seats the part. Simplified; not the actual production design.</figcaption>
+          </figure>
+          </div>
         </article>
         <article class="fixture">
           <div class="fixture-head"><span class="mono">F-02</span><h3>Universal ultrasonic-welding clamp system</h3><span class="metric">1 plate · 3 swappable fixture sets</span></div>
@@ -152,6 +150,6 @@
     </div>
   </footer>
 
-  <script src="main.js?v=18" defer></script>
+  <script src="main.js?v=19" defer></script>
 </body>
 </html>
