@@ -219,6 +219,7 @@ button { cursor: pointer; }
 .sec-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 40px; }
 .sec-head > .mono:first-child { color: var(--accent-ink); }
 .sec-head h2 { font-size: clamp(1.6rem, 2.4vw, 2rem); font-weight: 750; }
+.sec-head > .mono { white-space: nowrap; }
 .sec-head .dim { flex: 1; height: 1px; background: var(--line-2); position: relative; top: -6px; min-width: 24px; }
 .sec-head .dim::before,
 .sec-head .dim::after {
@@ -1162,7 +1163,50 @@ kbd {
 .step figcaption b { display: block; color: var(--ink); font-size: 15px; margin-bottom: 2px; }
 .step .bad,
 .step .good,
-.step .neutral { margin-top: 10px; }
+.step .neutral { display: flex; width: fit-content; margin-top: 10px; }
+
+/* segmented tabs (design iterations: system / pin / key / actuation) */
+.seg {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  margin: -16px 0 28px;
+  border: 1px solid var(--line-2);
+  border-radius: 99px;
+  background: var(--surface);
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.seg::-webkit-scrollbar { display: none; }
+.seg [role="tab"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex: none;
+  height: 34px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 99px;
+  background: transparent;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color var(--fast) var(--ease), background-color var(--fast) var(--ease);
+}
+.seg [role="tab"]:hover { color: var(--ink); background: var(--surface-2); }
+.seg [role="tab"][aria-selected="true"] { background: var(--ink); color: var(--bg); }
+html:not(.js) .seg { display: none; }
+[role="tabpanel"][hidden] { display: none; }
+[role="tabpanel"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 8px; border-radius: var(--r-sm); }
+.tab-enter { animation: tab-in var(--med) var(--ease-out); }
+@keyframes tab-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.step img.is-cad { padding: 14px; }
+.step img.is-photo { object-fit: cover; }
+/* flat side-profile CAD (e.g. key revisions) gets a shorter frame */
+.timeline--flat .step img { aspect-ratio: 5 / 2; }
 
 
 /* -------------------------------------------------------------
