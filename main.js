@@ -45,7 +45,15 @@
     copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',
     sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
     link: '<path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/>',
-    enter: '<path d="M20 5v7a3 3 0 0 1-3 3H5M9 11l-4 4 4 4"/>'
+    enter: '<path d="M20 5v7a3 3 0 0 1-3 3H5M9 11l-4 4 4 4"/>',
+    // Project icons, chosen per project with data-icon on projects.html entries.
+    bolt: '<path d="M13 3 5 13.5h6.5L10.5 21 19 10.5h-6.5z"/>',
+    wrench: '<path d="M14.5 3.5a4.5 4.5 0 0 0-4.1 6.3L4 16.2 7.8 20l6.4-6.4a4.5 4.5 0 0 0 6.3-4.1c0-.6-.1-1.2-.3-1.7l-2.9 2.9-2.6-.4-.4-2.6 2.9-2.9a4.5 4.5 0 0 0-1.7-.3Z"/>',
+    braille: '<circle cx="8" cy="4.8" r="2.3" fill="currentColor" stroke="none"/><circle cx="16" cy="4.8" r="2.1"/><circle cx="8" cy="12" r="2.3" fill="currentColor" stroke="none"/><circle cx="16" cy="12" r="2.3" fill="currentColor" stroke="none"/><circle cx="8" cy="19.2" r="2.1"/><circle cx="16" cy="19.2" r="2.3" fill="currentColor" stroke="none"/>',
+    wheel: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M3.3 10.5h6.3M14.4 10.5h6.3M12 14.5V21"/>',
+    gauge: '<path d="M3.5 17a8.5 8.5 0 1 1 17 0"/><path d="M12 17l4.5-5.5"/><circle cx="12" cy="17" r="1.4"/><path d="M6 12.2l1.3.9M12 8.5V10M18 12.2l-1.3.9"/>',
+    indexer: '<circle cx="12" cy="12" r="9.5"/><circle cx="12.00" cy="6.80" r="2.1"/><circle cx="17.20" cy="12.00" r="2.1"/><circle cx="12.00" cy="17.20" r="2.1"/><circle cx="6.80" cy="12.00" r="2.1"/>',
+    target: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/>'
   };
   function icon(name, cls) {
     return '<svg class="icon' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" aria-hidden="true">' + ICONS[name] + '</svg>';
@@ -473,7 +481,7 @@
         href: a ? a.getAttribute('href') : 'projects.html',
         sub: (label ? label.textContent.trim() : '') + (tags.length ? ' · ' + tags.join(', ') : ''),
         keywords: entry.textContent.replace(/\s+/g, ' ').toLowerCase(),
-        ico: 'box'
+        ico: ICONS[entry.getAttribute('data-icon')] ? entry.getAttribute('data-icon') : 'box'
       };
     });
   }

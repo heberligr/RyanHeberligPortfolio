@@ -163,6 +163,9 @@ everywhere consistently:
    two attributes so search, filtering and sorting work:
    - `data-category`: `industry`, `team`, `coursework` or `personal`
    - `data-date`: year and month as `YYYY-MM` (used by "Newest first")
+   - `data-icon`: the icon shown next to it in ⌘K search (`bolt`, `wrench`,
+     `braille`, `wheel`, `gauge`, `indexer`, `target`, or `box`). New icons
+     go in the `ICONS` list at the top of `main.js`.
 
    The ⌘K search reads `projects.html`, so new projects appear there
    automatically.

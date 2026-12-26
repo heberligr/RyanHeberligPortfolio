@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">
-  <link rel="stylesheet" href="style.css?v=25">
+  <link rel="stylesheet" href="style.css?v=26">
 </head>
 <body data-page="projects">
 
@@ -42,7 +42,9 @@
   <!-- =========================================================
        Every tile on the homepage should have a matching .entry
        here pointing at the same project page. To add one,
-       duplicate an <article class="entry"> block.
+       duplicate an <article class="entry"> block. data-icon picks its
+       search icon: bolt, wrench, braille, wheel, gauge, indexer,
+       target (or box); add new ones to ICONS in main.js.
        ========================================================= -->
   <section class="p-hero grid-paper">
     <div class="wrap">
@@ -83,7 +85,7 @@
       <p class="mono results-meta" id="results-meta" aria-live="polite"><b>7</b> projects</p>
 
       <div class="entries" id="entries">
-      <article class="entry" data-category="industry" data-date="2026-05">
+      <article class="entry" data-category="industry" data-date="2026-05" data-icon="bolt">
         <a href="project-01.html" class="entry-thumb"><img loading="lazy" decoding="async" src="RacewayFinal.JPG" alt="Raceway power distribution system"></a>
         <div>
           <span class="mono">Project 01 · Amphenol PCD · 2026</span>
@@ -94,7 +96,7 @@
           <a href="project-01.html" class="text-link">View full project →</a>
         </div>
       </article>
-      <article class="entry" data-category="industry" data-date="2026-06">
+      <article class="entry" data-category="industry" data-date="2026-06" data-icon="wrench">
         <a href="project-05.html" class="entry-thumb is-type" aria-label="Production fixtures and tooling"><div class="type-art"><span class="type-n">18</span><span class="mono">Machined production<br>fixtures &amp; tools</span></div></a>
         <div>
           <span class="mono">Project 02 · Amphenol PCD · 2026</span>
@@ -105,7 +107,7 @@
           <a href="project-05.html" class="text-link">View full project →</a>
         </div>
       </article>
-      <article class="entry" data-category="team" data-date="2026-04">
+      <article class="entry" data-category="team" data-date="2026-04" data-icon="braille">
         <a href="project-02.html" class="entry-thumb"><img loading="lazy" decoding="async" src="tactility-thumb.jpg" alt="Tactility Braille e-reader"></a>
         <div>
           <span class="mono">Project 03 · Forge · 2026</span>
@@ -116,7 +118,7 @@
           <a href="project-02.html" class="text-link">View full project →</a>
         </div>
       </article>
-      <article class="entry" data-category="team" data-date="2025-12">
+      <article class="entry" data-category="team" data-date="2025-12" data-icon="wheel">
         <a href="project-07.html" class="entry-thumb is-cad"><img loading="lazy" decoding="async" src="ner-jig-full.png" alt="CAD render of the race car chassis on the fixture table with the front suspension jig"></a>
         <div>
           <span class="mono">Project 04 · NER · 2024–25</span>
@@ -127,7 +129,7 @@
           <a href="project-07.html" class="text-link">View full project →</a>
         </div>
       </article>
-      <article class="entry" data-category="coursework" data-date="2024-12">
+      <article class="entry" data-category="coursework" data-date="2024-12" data-icon="gauge">
         <a href="project-03.html" class="entry-thumb"><img loading="lazy" decoding="async" src="punch-thumb.jpg" alt="Punching strength tester"></a>
         <div>
           <span class="mono">Project 05 · Cornerstone · 2024</span>
@@ -138,7 +140,7 @@
           <a href="project-03.html" class="text-link">View full project →</a>
         </div>
       </article>
-      <article class="entry" data-category="team" data-date="2026-12">
+      <article class="entry" data-category="team" data-date="2026-12" data-icon="indexer">
         <a href="project-06.html" class="entry-thumb is-cad"><img loading="lazy" decoding="async" src="pill-hero.png" alt="CAD render of the Affectrum Vault travel unit"></a>
         <div>
           <span class="mono">Project 06 · Generate · 2026–now</span>
@@ -149,7 +151,7 @@
           <a href="project-06.html" class="text-link">View full project →</a>
         </div>
       </article>
-      <article class="entry" data-category="personal" data-date="2026-11">
+      <article class="entry" data-category="personal" data-date="2026-11" data-icon="target">
         <a href="project-04.html" class="entry-thumb is-cad"><img loading="lazy" decoding="async" src="nerf-thumb.png" alt="DIY Nerf gun CAD"></a>
         <div>
           <span class="mono">Project 07 · Personal · 2026–now</span>
@@ -194,6 +196,6 @@
     </div>
   </footer>
 
-  <script src="main.js?v=25" defer></script>
+  <script src="main.js?v=26" defer></script>
 </body>
 </html>
