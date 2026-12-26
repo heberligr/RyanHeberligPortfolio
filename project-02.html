@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">
-  <link rel="stylesheet" href="style.css?v=15">
+  <link rel="stylesheet" href="style.css?v=16">
 </head>
 <body data-page="projects" class="project-page">
 
@@ -84,13 +84,24 @@
 
   <!-- =========================================================
        DESIGN ITERATIONS
+       Tabs switch between the full system and each component.
        One .step per revision, oldest first. Use <span class="bad">
-       for a problem and <span class="good"> for a fix.
+       for a problem and <span class="good"> for a fix. Add
+       class="is-cad" to a CAD image so it sits on white.
+       To add a tab: add a button to .seg (role="tab",
+       aria-controls="iter-NAME") and a matching panel below with
+       id="iter-NAME" and data-count="N revisions".
        ========================================================= -->
   <section class="sec sec--tight">
     <div class="wrap">
-      <div class="sec-head"><span class="mono">02</span><h2>Design iterations</h2><span class="dim"></span><span class="mono">5 revisions</span></div>
-      <div class="timeline gallery-grid">
+      <div class="sec-head"><span class="mono">02</span><h2>Design iterations</h2><span class="dim"></span><span class="mono" data-tab-count>5 revisions</span></div>
+      <div class="seg" role="tablist" aria-label="Iterations to show" data-tabs>
+        <button type="button" role="tab" id="tab-system" aria-controls="iter-system" aria-selected="true">Full system <span class="chip-count">5</span></button>
+        <button type="button" role="tab" id="tab-pin" aria-controls="iter-pin" aria-selected="false" tabindex="-1">Pin <span class="chip-count">3</span></button>
+        <button type="button" role="tab" id="tab-key" aria-controls="iter-key" aria-selected="false" tabindex="-1">Key <span class="chip-count">4</span></button>
+        <button type="button" role="tab" id="tab-actuation" aria-controls="iter-actuation" aria-selected="false" tabindex="-1">Actuation <span class="chip-count">3</span></button>
+      </div>
+      <div class="timeline gallery-grid" id="iter-system" role="tabpanel" aria-labelledby="tab-system" data-tab-label="5 revisions" tabindex="0" data-default>
         <div class="step"><div class="dot"><span class="mono">Rev A</span></div>
           <figure><img loading="lazy" decoding="async" src="tactility-gallery-v1.png" alt="Cross-section of the initial six-pin actuation concept, manually actuated"><figcaption><b>Initial proof of concept</b> Manually actuated. <span class="bad">✕ Prone to jamming</span></figcaption></figure></div>
         <div class="step"><div class="dot"><span class="mono">Rev B</span></div>
@@ -101,6 +112,32 @@
           <figure><img loading="lazy" decoding="async" src="tactility-gallery-stepper.png" alt="CAD of a scaled-up six-pin Braille cell driven by stepper motors"><figcaption><b>Scaled-up stepper drive</b> Larger-scale cell driven by stepper motors. <span class="neutral">→ Replaced by N20 motors</span></figcaption></figure></div>
         <div class="step"><div class="dot"><span class="mono">Final</span></div>
           <figure><img loading="lazy" decoding="async" src="tactility-gallery-final.png" alt="Final rack-and-pinion mechanism actuating the six-pin array"><figcaption><b>Rack-and-pinion drive</b> Adds N20 motor actuation and new pin geometry that keeps pins from falling out. <span class="good">✓ Used in final prototype</span></figcaption></figure></div>
+      </div>
+      <div class="timeline gallery-grid" id="iter-pin" role="tabpanel" aria-labelledby="tab-pin" data-tab-label="3 revisions" tabindex="0">
+        <div class="step"><div class="dot"><span class="mono">Rev 1</span></div>
+          <figure><img loading="lazy" decoding="async" src="tactility-pin-r1.png" alt="CAD of the first Braille pin: a plain cylinder with a pointed tip"><figcaption><b>Proof of concept</b> A simple pin to prove out the six-pin layout. <span class="bad">✕ Prone to binding</span></figcaption></figure></div>
+        <div class="step"><div class="dot"><span class="mono">Rev 2</span></div>
+          <figure><img loading="lazy" decoding="async" src="tactility-pin-r2.png" alt="CAD of the shortened, countersunk Braille pin"><figcaption><b>Shorter, countersunk pin</b> Shortened to reduce binding and countersunk into the housing so every pin travels its full stroke. <span class="good">✓ Full stroke every time</span></figcaption></figure></div>
+        <div class="step"><div class="dot"><span class="mono">Rev 3</span></div>
+          <figure><img loading="lazy" decoding="async" src="tactility-pin-r3.png" alt="CAD of the final Braille pin with a locking collar"><figcaption><b>Captive pin</b> New geometry locks each pin inside the device so it can’t fall out. <span class="good">✓ Used in final prototype</span></figcaption></figure></div>
+      </div>
+      <div class="timeline timeline--flat gallery-grid" id="iter-key" role="tabpanel" aria-labelledby="tab-key" data-tab-label="4 revisions" tabindex="0">
+        <div class="step"><div class="dot"><span class="mono">Rev 1</span></div>
+          <figure><img loading="lazy" decoding="async" src="tactility-key-r1.png" alt="Side profile of the first key with square cams"><figcaption><b>Initial proof of concept</b> Square cams lift the pins as the key slides. <span class="bad">✕ Jammed frequently</span></figcaption></figure></div>
+        <div class="step"><div class="dot"><span class="mono">Rev 2</span></div>
+          <figure><img loading="lazy" decoding="async" src="tactility-key-r2.png" alt="Side profile of the key with sloped cams"><figcaption><b>Sloped cams</b> Sloped cam faces let pins ride up smoothly. <span class="good">✓ Less jamming</span></figcaption></figure></div>
+        <div class="step"><div class="dot"><span class="mono">Rev 3</span></div>
+          <figure><img loading="lazy" decoding="async" src="tactility-key-r3.png" alt="Side profile of the simplified key with a rack along the bottom"><figcaption><b>Simplified key + rack</b> Simpler geometry cut jamming further, and a rack was added so a motor-driven pinion could move the key. <span class="good">✓ Motor-driven</span></figcaption></figure></div>
+        <div class="step"><div class="dot"><span class="mono">Rev 4</span></div>
+          <figure><img loading="lazy" decoding="async" src="tactility-key-r4.png" alt="Side profile of the final key with a ridge above the rack"><figcaption><b>Engagement ridge</b> A ridge keeps the rack engaged with the gear at all times. <span class="good">✓ Used in final prototype</span></figcaption></figure></div>
+      </div>
+      <div class="timeline gallery-grid" id="iter-actuation" role="tabpanel" aria-labelledby="tab-actuation" data-tab-label="3 revisions" tabindex="0">
+        <div class="step"><div class="dot"><span class="mono">Rev 1</span></div>
+          <figure><img loading="lazy" decoding="async" src="tactility-act-r1.jpg" alt="Micro linear servo with its wiring harness"><figcaption><b>Linear servo</b> The smallest package, but only 9&nbsp;mm of stroke — not enough to drive the key. <span class="bad">✕ Stroke too short</span></figcaption></figure></div>
+        <div class="step"><div class="dot"><span class="mono">Rev 2</span></div>
+          <figure><img loading="lazy" decoding="async" class="is-photo" src="tactility-act-r2.jpg" alt="28BYJ-48 stepper motor"><figcaption><b>Stepper motor</b> Plenty of travel and precise positioning, but too big and bulky for the device. <span class="bad">✕ Too bulky</span></figcaption></figure></div>
+        <div class="step"><div class="dot"><span class="mono">Rev 3</span></div>
+          <figure><img loading="lazy" decoding="async" src="tactility-act-r3.jpg" alt="N20 gearmotor with a magnetic encoder"><figcaption><b>N20 gearmotor + encoder</b> A much smaller form factor that keeps positional accuracy. <span class="good">✓ Used in final prototype</span></figcaption></figure></div>
       </div>
     </div>
   </section>
@@ -155,6 +192,6 @@
     </div>
   </footer>
 
-  <script src="main.js?v=15" defer></script>
+  <script src="main.js?v=16" defer></script>
 </body>
 </html>

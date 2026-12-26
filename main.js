@@ -274,6 +274,45 @@
     img.addEventListener('error', done, { once: true });
   });
 
+  /* ---------- Tabs (e.g. design iterations) ---------- */
+  // <div role="tablist" data-tabs> of role="tab" buttons, each with
+  // aria-controls pointing at a role="tabpanel". The panel's
+  // data-tab-label fills the nearest [data-tab-count] in its section.
+  document.querySelectorAll('[data-tabs]').forEach(function (list) {
+    var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+    var section = list.closest('section') || document;
+    var countEl = section.querySelector('[data-tab-count]');
+    function select(tab, focus) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        var panel = document.getElementById(t.getAttribute('aria-controls'));
+        if (!panel) return;
+        panel.hidden = !on;
+        if (on) {
+          panel.classList.remove('tab-enter');
+          void panel.offsetWidth; // restart the fade-in
+          panel.classList.add('tab-enter');
+          if (countEl && panel.dataset.tabLabel) countEl.textContent = panel.dataset.tabLabel;
+        }
+      });
+      if (focus) tab.focus();
+    }
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () { select(tab, false); });
+      tab.addEventListener('keydown', function (e) {
+        var j = null;
+        if (e.key === 'ArrowRight') j = (i + 1) % tabs.length;
+        else if (e.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
+        else if (e.key === 'Home') j = 0;
+        else if (e.key === 'End') j = tabs.length - 1;
+        if (j !== null) { e.preventDefault(); select(tabs[j], true); }
+      });
+    });
+    select(tabs.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0] || tabs[0], false);
+  });
+
   /* ---------- 8. Gallery lightbox ---------- */
   // Every image inside a .gallery-grid opens full size here, with
   // prev/next, arrow keys, swipe, and focus returned on close.
