@@ -2,7 +2,7 @@
    RYAN HEBERLIG — PORTFOLIO STYLESHEET
    Visual language: an engineering drawing sheet. Hairline rules,
    dimension lines, a faint drafting grid and a title-block footer,
-   in a dark "graphite" theme and a light "paper" theme.
+   in a dark "graphite" theme.
 
    Contents (search for these headers):
      1.  DESIGN TOKENS (colors, type, radius, shadow, motion)
@@ -35,9 +35,7 @@
 
 /* -------------------------------------------------------------
    1. DESIGN TOKENS
-   Dark is the default; [data-theme="light"] overrides it. The
-   theme attribute is set before first paint by the inline
-   script in each page's <head>.
+   The site is dark-only.
    ------------------------------------------------------------- */
 :root {
   /* surfaces */
@@ -98,41 +96,6 @@
   --slow: 600ms;
 
   color-scheme: dark;
-}
-
-:root[data-theme="light"] {
-  --bg:          #F6F6F3;
-  --bg-elev:     #FFFFFF;
-  --surface:     #FFFFFF;
-  --surface-2:   #F1F1EC;
-  --surface-3:   #E8E8E2;
-  --cad:         #EEEEEA;
-  --overlay:     rgba(20, 22, 26, .45);
-
-  --ink:         #111317;
-  --ink-2:       #4A505A;
-  --ink-3:       #7B818B;
-
-  --line:        rgba(17, 19, 23, .09);
-  --line-2:      rgba(17, 19, 23, .16);
-  --line-3:      rgba(17, 19, 23, .28);
-  --grid:        rgba(17, 19, 23, .045);
-
-  --accent:      #D8323B;
-  --accent-hover:#C2262F;
-  --accent-ink:  #C1222B;
-  --accent-soft: rgba(216, 50, 59, .09);
-  --accent-glow: rgba(216, 50, 59, .16);
-  --good:        #148A55;
-  --good-soft:   rgba(20, 138, 85, .1);
-
-  --shadow-sm:   0 1px 2px rgba(17, 19, 23, .06);
-  --shadow-md:   0 8px 24px -10px rgba(17, 19, 23, .18), 0 1px 2px rgba(17, 19, 23, .06);
-  --shadow-lg:   0 30px 70px -20px rgba(17, 19, 23, .28), 0 2px 8px rgba(17, 19, 23, .08);
-  --inset-hi:    inset 0 1px 0 rgba(255, 255, 255, .8);
-  --glass:       rgba(246, 246, 243, .78);
-
-  color-scheme: light;
 }
 
 
@@ -557,12 +520,6 @@ kbd {
 .search-btn .search-label { font-size: 13.5px; color: var(--ink-3); padding-right: 22px; }
 .search-btn:hover .search-label { color: var(--ink-2); }
 
-/* theme toggle: sun in dark mode (switch to light), moon in light */
-.theme-icon { position: relative; width: 18px; height: 18px; }
-.theme-icon .icon { position: absolute; inset: 0; transition: opacity var(--med) var(--ease), transform var(--med) var(--ease-out); }
-.theme-icon .i-moon { opacity: 0; transform: rotate(-60deg) scale(.6); }
-[data-theme="light"] .theme-icon .i-sun { opacity: 0; transform: rotate(60deg) scale(.6); }
-[data-theme="light"] .theme-icon .i-moon { opacity: 1; transform: none; }
 
 .nav-toggle { display: none; }
 .nav-toggle .i-close { display: none; }

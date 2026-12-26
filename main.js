@@ -4,7 +4,6 @@
    it needs is on the page.
 
      1.  Helpers (icons, toast, contact email)
-     2.  Theme toggle (light / dark, remembered)
      3.  Nav (scroll state, mobile menu, active link)
      4.  Dropdown menus
      5.  Copy to clipboard
@@ -101,35 +100,6 @@
     if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   }
-
-  /* ---------- 2. Theme toggle ---------- */
-  // The inline script in each <head> sets data-theme before the
-  // page paints (no flash). This keeps it in sync afterwards.
-  var themeButtons = document.querySelectorAll('[data-theme-toggle]');
-  var themeMeta = document.querySelectorAll('meta[name="theme-color"]');
-
-  function applyTheme(theme) {
-    root.setAttribute('data-theme', theme);
-    var next = theme === 'dark' ? 'light' : 'dark';
-    themeButtons.forEach(function (btn) {
-      btn.setAttribute('aria-label', 'Switch to ' + next + ' theme');
-      btn.setAttribute('data-tip', next === 'light' ? 'Light theme' : 'Dark theme');
-    });
-    themeMeta.forEach(function (m) { m.setAttribute('content', theme === 'dark' ? '#0B0D10' : '#F6F6F3'); });
-  }
-  applyTheme(root.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
-
-  function toggleTheme() {
-    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    applyTheme(next);
-    store.set('theme', next);
-  }
-  themeButtons.forEach(function (btn) { btn.addEventListener('click', toggleTheme); });
-
-  // Follow the OS setting until the visitor picks a theme here.
-  var schemeQuery = window.matchMedia('(prefers-color-scheme: light)');
-  var onScheme = function (e) { if (!store.get('theme')) applyTheme(e.matches ? 'light' : 'dark'); };
-  if (schemeQuery.addEventListener) schemeQuery.addEventListener('change', onScheme);
 
   /* ---------- 3. Nav ---------- */
   var nav = document.querySelector('.site-nav');
@@ -416,7 +386,6 @@
     ACTIONS.push({ title: 'Send an email', sub: 'Opens your mail app', ico: 'mail', href: 'mailto:' + CONTACT_EMAIL });
   }
   if (LINKEDIN) ACTIONS.push({ title: 'Open LinkedIn', sub: LINKEDIN.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''), ico: 'link', href: LINKEDIN, external: true });
-  ACTIONS.push({ title: 'Toggle light / dark theme', sub: 'Your choice is remembered', ico: 'sun', run: toggleTheme });
 
   function readProjects(doc) {
     return Array.prototype.map.call(doc.querySelectorAll('.entry'), function (entry) {

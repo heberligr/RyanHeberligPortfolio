@@ -173,18 +173,14 @@ browser (or push to GitHub if you're viewing the live site).
 ## Editing styles (colors, fonts, spacing)
 
 Everything is controlled from the top of `style.css` (section 1,
-"Design tokens"). `:root { ... }` holds the dark theme and
-`:root[data-theme="light"] { ... }` the light theme; change a color
-in both if you want it consistent. After editing `style.css` or
+"Design tokens"). `:root { ... }` holds the colors for the site's dark theme. After editing `style.css` or
 `main.js`, bump the `?v=` number where each page links them so
 browsers load the new copy.
 
 ### Built-in interactions
 
-- **Light / dark theme**: follows the visitor's system setting until
-  they press the toggle in the nav; their choice is remembered.
 - **Search**: ⌘K / Ctrl+K (or `/`) opens a search over projects,
-  pages and quick actions (copy email, LinkedIn, theme).
+  pages and quick actions (copy email, LinkedIn).
 - **Projects page**: search box, category chips and sort menu. The
   current filters are kept in the URL, so a filtered view can be
   shared.
