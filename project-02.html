@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">
-  <link rel="stylesheet" href="style.css?v=22">
+  <link rel="stylesheet" href="style.css?v=24">
 </head>
 <body data-page="projects" class="project-page">
 
@@ -90,7 +90,7 @@
        class="is-cad" to a CAD image so it sits on white.
        To add a tab: add a button to .seg (role="tab",
        aria-controls="iter-NAME") and a matching panel below with
-       id="iter-NAME" and data-count="N revisions".
+       id="iter-NAME" and data-tab-label="N revisions".
        ========================================================= -->
   <section class="sec sec--tight">
     <div class="wrap">
@@ -100,6 +100,7 @@
         <button type="button" role="tab" id="tab-pin" aria-controls="iter-pin" aria-selected="false" tabindex="-1">Pin <span class="chip-count">3</span></button>
         <button type="button" role="tab" id="tab-key" aria-controls="iter-key" aria-selected="false" tabindex="-1">Key <span class="chip-count">4</span></button>
         <button type="button" role="tab" id="tab-actuation" aria-controls="iter-actuation" aria-selected="false" tabindex="-1">Actuation <span class="chip-count">3</span></button>
+        <button type="button" role="tab" id="tab-concept" aria-controls="iter-concept" aria-selected="false" tabindex="-1">Single-motor concept</button>
       </div>
       <div class="timeline gallery-grid" id="iter-system" role="tabpanel" aria-labelledby="tab-system" data-tab-label="5 revisions" tabindex="0" data-default>
         <div class="step"><div class="dot"><span class="mono">Rev A</span></div>
@@ -107,7 +108,7 @@
         <div class="step"><div class="dot"><span class="mono">Rev B</span></div>
           <figure><img loading="lazy" decoding="async" src="tactility-gallery-v2.png" alt="Cross-section of the refined actuation mechanism"><figcaption><b>Refined mechanism</b> Simplified key geometry; still manually actuated. <span class="good">✓ Jamming resolved</span></figcaption></figure></div>
         <div class="step"><div class="dot"><span class="mono">Rev C</span></div>
-          <figure><img loading="lazy" decoding="async" src="tactility-gallery-1motor.png" alt="Belt-drive proof of concept driving a full cell with one motor"><figcaption><b>Single-motor belt drive</b> One motor per cell instead of two. <span class="bad">✕ Too complex at scale</span></figcaption></figure></div>
+          <figure><img loading="lazy" decoding="async" src="tactility-gallery-1motor.png" alt="Belt-drive proof of concept driving a full cell with one motor"><figcaption><b>Single-motor belt drive</b> Proof of concept for driving a full cell with one motor instead of two. <span class="bad">✕ Not feasible at 1:1 scale</span> <button type="button" class="tab-jump" data-tab-jump="tab-concept">See the Single-motor concept tab →</button></figcaption></figure></div>
         <div class="step"><div class="dot"><span class="mono">Rev D</span></div>
           <figure><img loading="lazy" decoding="async" src="tactility-gallery-stepper.png" alt="CAD of a scaled-up six-pin Braille cell driven by stepper motors"><figcaption><b>Scaled-up stepper drive</b> Larger-scale cell driven by stepper motors. <span class="neutral">→ Replaced by N20 motors</span></figcaption></figure></div>
         <div class="step"><div class="dot"><span class="mono">Final</span></div>
@@ -138,6 +139,19 @@
           <figure><img loading="lazy" decoding="async" class="is-photo" src="tactility-act-r2.jpg" alt="28BYJ-48 stepper motor"><figcaption><b>Stepper motor</b> Plenty of travel and precise positioning, but too big and bulky for the device. <span class="bad">✕ Too bulky</span></figcaption></figure></div>
         <div class="step"><div class="dot"><span class="mono">Rev 3</span></div>
           <figure><img loading="lazy" decoding="async" src="tactility-act-r3.jpg" alt="N20 gearmotor with a magnetic encoder"><figcaption><b>N20 gearmotor + encoder</b> A much smaller form factor that keeps positional accuracy. <span class="good">✓ Used in final prototype</span></figcaption></figure></div>
+      </div>
+      <div class="concept" id="iter-concept" role="tabpanel" aria-labelledby="tab-concept" data-tab-label="Concept · not built" tabindex="0">
+        <figure class="chart anim-card">
+          <div class="chart-head"><h3>Single-motor drive</h3><span class="chart-delta anim-tag">Concept</span></div>
+          <div class="anim-frame anim-frame--wide anim-frame--concept"><video data-loop src="tactility-single-motor.mp4" poster="tactility-single-motor-poster.jpg" autoplay muted loop playsinline preload="none" aria-label="Animation of the concept: one motor drives two cam belts, one under each column of pins; raised cams on the belts lift pins to form characters on the six-dot Braille cell"></video></div>
+        </figure>
+        <div class="concept-text">
+          <span class="mono">Next step · not pursued</span>
+          <h3>One motor for the whole cell</h3>
+          <p>A single motor drives two belts, one under each column of pins. Raised cams spaced along each belt lift the pins above them, so indexing the belts to a set position forms a full character, replacing a motor per column with one.</p>
+          <p>I developed this as a next step for the device, but it wasn’t feasible to build at 1:1 scale on our budget, so we didn’t pursue it.</p>
+          <span class="bad">✕ Not feasible at 1:1 scale on our budget</span>
+        </div>
       </div>
     </div>
   </section>
@@ -192,6 +206,6 @@
     </div>
   </footer>
 
-  <script src="main.js?v=22" defer></script>
+  <script src="main.js?v=24" defer></script>
 </body>
 </html>

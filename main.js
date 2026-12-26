@@ -338,6 +338,17 @@
     });
     select(tabs.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0] || tabs[0], false);
   });
+  // <button data-tab-jump="TAB-ID"> switches to that tab and brings the tab row into view.
+  document.querySelectorAll('[data-tab-jump]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var tab = document.getElementById(btn.getAttribute('data-tab-jump'));
+      if (!tab) return;
+      tab.click();
+      var row = tab.closest('[role="tablist"]');
+      (row || tab).scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'center' });
+      tab.focus({ preventScroll: true });
+    });
+  });
 
   /* ---------- 8. Gallery lightbox ---------- */
   // Every image inside a .gallery-grid opens full size here, with
