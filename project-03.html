@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">
-  <link rel="stylesheet" href="style.css?v=29">
+  <link rel="stylesheet" href="style.css?v=30">
 </head>
 <body data-page="projects" class="project-page">
 
@@ -74,10 +74,17 @@
   <section class="sec sec--tight">
     <div class="wrap">
       <div class="sec-head"><span class="mono">01</span><h2>Overview</h2><span class="dim"></span></div>
-      <div class="prose prose--center">
+      <div class="prose-media">
+      <div class="prose">
         <p>For our Cornerstone of Engineering I team project, we set out to build an electromechanical punching strength tester rated to withstand loads over 450 N — sturdy enough to take a full-force punch repeatedly without the structure or sensor mount failing.</p>
         <p>I designed and laser cut the target, mounting braces, and electronics housing in SolidWorks, making sure that parts were sturdy enough to withstand repeated wear cycles from human punches. On the electronics side, I worked to convert accelerometer data into a scoring system to measure punch force, all driven with C++ on an Arduino.</p>
         <p>The result is shown above: a user presses the start button, gets prompted to throw a punch, and sees their strength reflected instantly through the lightstrip and LCD readout — turning a raw accelerometer signal into immediate visual and audio feedback.</p>
+      </div>
+      <figure class="chart anim-card" aria-labelledby="punch-anim-title">
+        <div class="chart-head"><h3 id="punch-anim-title">How it works</h3><span class="chart-delta anim-tag">Section view</span></div>
+        <div class="anim-frame anim-frame--wide"><video data-loop src="punch-section.mp4" poster="punch-section-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Animated section view of the punching strength tester: a punch drives the target and PVC piston into three springs, the accelerometer measures the impact, and the LED strip and LCD show the score"></video></div>
+        <figcaption class="chart-foot">A punch drives the target and PVC piston into three springs; the accelerometer on the piston measures the impact, and the LED strip and LCD display the score.</figcaption>
+      </figure>
       </div>
     </div>
   </section>
@@ -130,6 +137,6 @@
     </div>
   </footer>
 
-  <script src="main.js?v=29" defer></script>
+  <script src="main.js?v=30" defer></script>
 </body>
 </html>
