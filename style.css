@@ -305,6 +305,9 @@ button { cursor: pointer; }
 .prose p + p { margin-top: 18px; }
 .prose--center { margin: 0 auto; }
 .prose b, .prose strong { color: var(--ink); font-weight: 600; }
+.prose ul.points { list-style: none; padding: 0; margin: 1.4em 0 1.2em; display: grid; gap: 12px; }
+.prose ul.points li { position: relative; padding-left: 22px; }
+.prose ul.points li::before { content: ""; position: absolute; left: 2px; top: 0.62em; width: 7px; height: 7px; border-radius: 2px; background: var(--accent); }
 
 
 /* -------------------------------------------------------------
