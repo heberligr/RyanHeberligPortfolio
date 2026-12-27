@@ -47,7 +47,7 @@
       <p class="mono crumbs"><a href="projects.html">← Projects</a> &nbsp;/&nbsp; Project 03</p>
       <h1>Tactility — Refreshable Braille E-Reader</h1>
       <p class="sub">A low-cost device that translates PDF text into refreshable Braille, letting a reader feel one line at a time instead of relying on a fixed embossed page.</p>
-      <div class="spec"><div><span class="mono">Role</span><div class="v">Hardware Team Member</div></div><div><span class="mono">Team</span><div class="v">Forge Product Lab · 6 people</div></div><div><span class="mono">Tools</span><div class="v">Onshape · FDM &amp; SLA · Arduino</div></div><div><span class="mono">Date</span><div class="v">Feb – Apr 2026</div></div></div>
+      <div class="spec"><div><span class="mono">Role</span><div class="v">Owner, Braille Cell Actuation</div></div><div><span class="mono">Team</span><div class="v">Forge Product Lab · 6 people</div></div><div><span class="mono">Tools</span><div class="v">Onshape · FDM &amp; SLA · Arduino</div></div><div><span class="mono">Date</span><div class="v">Feb – Apr 2026</div></div></div>
     </div>
   </section>
 
@@ -76,7 +76,8 @@
       <div class="sec-head"><span class="mono">01</span><h2>Overview</h2><span class="dim"></span></div>
       <div class="prose prose--center">
         <p>Standard Braille books and displays are expensive and bulky, and commercial refreshable displays actuate each dot individually — precision electronics too small, and too costly, to fit on a limited budget. Our goal as a six-person hardware team on Forge, a student product-design team, was to design a lower-cost refreshable display that could take a PDF, translate the text to Braille, and physically render it one line at a time.</p>
-        <p>The mechanism I designed shifts the size problem instead of solving it head-on: rather than squeezing individual actuators behind every dot, I moved the size constraint into the gaps between letters, keeping each dot at the true 1.5 mm Braille standard. The actuation itself works like a door lock — inserting a key bumps pins to different heights based on the key's geometry. I applied that same idea to a Braille cell, using two N20 DC motor-driven “keys” (one per column) to shift the pins into the correct pattern for any letter, number, or symbol in the Braille alphabet.</p>
+        <p>My subsystem was the Braille cell actuation: the mechanism that raises and lowers each cell's pins to form characters. I fully owned it, designing every part of the mechanism myself, from the first concept through the final working prototype.</p>
+        <p>The mechanism shifts the size problem instead of solving it head-on: rather than squeezing individual actuators behind every dot, I moved the size constraint into the gaps between letters, keeping each dot at the true 1.5 mm Braille standard. The actuation itself works like a door lock — inserting a key bumps pins to different heights based on the key's geometry. I applied that same idea to a Braille cell, using two N20 DC motor-driven “keys” (one per column) to shift the pins into the correct pattern for any letter, number, or symbol in the Braille alphabet.</p>
         <p>Beyond the mechanical design, I organized our ME system meetings and led design reviews alongside our EE Chief, keeping the mechanical sub-team coordinated as the device came together.</p>
       </div>
     </div>
