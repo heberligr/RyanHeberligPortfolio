@@ -70,15 +70,31 @@
     </div>
   </section>
 
-  <!-- OVERVIEW: free-form write-up. Keep paragraphs short. -->
+  <!-- SYSTEM: the full product, before my part of it -->
   <section class="sec sec--tight">
     <div class="wrap">
-      <div class="sec-head"><span class="mono">01</span><h2>Overview</h2><span class="dim"></span></div>
+      <div class="sec-head"><span class="mono">01</span><h2>System</h2><span class="dim"></span><span class="mono">Full product</span></div>
       <div class="prose prose--center">
         <p>Standard Braille books and displays are expensive and bulky, and commercial refreshable displays actuate each dot individually — precision electronics too small, and too costly, to fit on a limited budget. Our goal as a six-person hardware team on Forge, a student product-design team, was to design a lower-cost refreshable display that could take a PDF, translate the text to Braille, and physically render it one line at a time.</p>
+      </div>
+      <div class="figs figs--1 gallery-grid sub-figs">
+        <figure><img loading="lazy" decoding="async" src="tactility-thumb.jpg" style="object-position: center 80%" alt="Hand holding the assembled Tactility Braille e-reader prototype"><figcaption><span class="mono">Fig. 1</span>The assembled Tactility e-reader</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- MY SUBSYSTEM -->
+  <section class="sec sec--tight">
+    <div class="wrap">
+      <div class="sec-head"><span class="mono">02</span><h2>Braille Cell Actuation</h2><span class="dim"></span><span class="mono">My subsystem</span></div>
+      <div class="prose prose--center">
         <p>My subsystem was the Braille cell actuation: the mechanism that raises and lowers each cell's pins to form characters. I fully owned it, designing every part of the mechanism myself, from the first concept through the final working prototype.</p>
         <p>The mechanism shifts the size problem instead of solving it head-on: rather than squeezing individual actuators behind every dot, I moved the size constraint into the gaps between letters, keeping each dot at the true 1.5 mm Braille standard. The actuation itself works like a door lock — inserting a key bumps pins to different heights based on the key's geometry. I applied that same idea to a Braille cell, using two N20 DC motor-driven “keys” (one per column) to shift the pins into the correct pattern for any letter, number, or symbol in the Braille alphabet.</p>
         <p>Beyond the mechanical design, I organized our ME system meetings and led design reviews alongside our EE Chief, keeping the mechanical sub-team coordinated as the device came together.</p>
+      </div>
+      <div class="figs figs--2 gallery-grid sub-figs">
+        <figure><img loading="lazy" decoding="async" src="tactility-gallery-final.png" class="is-cad" alt="Final rack-and-pinion mechanism actuating the six-pin array"><figcaption><span class="mono">Fig. 2</span>Final rack-and-pinion actuation mechanism driving the six-pin array</figcaption></figure>
+        <figure><img loading="lazy" decoding="async" src="tactility-gallery-1.jpg" alt="3D-printed six-pin actuation mechanism prototype"><figcaption><span class="mono">Fig. 3</span>3D-printed six-pin actuation mechanism prototype</figcaption></figure>
       </div>
     </div>
   </section>
@@ -95,7 +111,7 @@
        ========================================================= -->
   <section class="sec sec--tight">
     <div class="wrap">
-      <div class="sec-head"><span class="mono">02</span><h2>Design iterations</h2><span class="dim"></span><span class="mono" data-tab-count>5 revisions</span></div>
+      <div class="sec-head"><span class="mono">03</span><h2>Design iterations</h2><span class="dim"></span><span class="mono" data-tab-count>5 revisions</span></div>
       <div class="seg" role="tablist" aria-label="Iterations to show" data-tabs>
         <button type="button" role="tab" id="tab-system" aria-controls="iter-system" aria-selected="true">Full system <span class="chip-count">5</span></button>
         <button type="button" role="tab" id="tab-pin" aria-controls="iter-pin" aria-selected="false" tabindex="-1">Pin <span class="chip-count">3</span></button>
@@ -165,12 +181,10 @@
        ========================================================= -->
   <section class="sec sec--tight">
     <div class="wrap">
-      <div class="sec-head"><span class="mono">03</span><h2>Gallery</h2><span class="dim"></span></div>
-      <div class="figs figs--4 gallery-grid">
-        <figure><img loading="lazy" decoding="async" src="tactility-gallery-1.jpg" alt="3D-printed six-pin actuation mechanism prototype"><figcaption><span class="mono">Fig. 1</span>3D-printed six-pin actuation mechanism prototype</figcaption></figure>
-        <figure><img loading="lazy" decoding="async" src="tactility-gallery-2.jpg" alt="Disassembled Braille cell with dummy 3D-printed components"><figcaption><span class="mono">Fig. 2</span>Disassembled cell with dummy 3D-printed components showing the internal actuation electronics</figcaption></figure>
-        <figure><img loading="lazy" decoding="async" src="tactility-gallery-3.jpg" alt="Braille cell electronics wired on a breadboard"><figcaption><span class="mono">Fig. 3</span>Braille cell electronics wired up on a breadboard for testing</figcaption></figure>
-        <figure><img loading="lazy" decoding="async" src="tactility-thumb.jpg" alt="Hand holding the assembled Tactility Braille e-reader prototype"><figcaption><span class="mono">Fig. 4</span>The assembled prototype in hand</figcaption></figure>
+      <div class="sec-head"><span class="mono">04</span><h2>Gallery</h2><span class="dim"></span></div>
+      <div class="figs figs--2 gallery-grid">
+        <figure><img loading="lazy" decoding="async" src="tactility-gallery-2.jpg" alt="Disassembled Braille cell with dummy 3D-printed components"><figcaption><span class="mono">Fig. 4</span>Disassembled cell with dummy 3D-printed components showing the internal actuation electronics</figcaption></figure>
+        <figure><img loading="lazy" decoding="async" src="tactility-gallery-3.jpg" alt="Braille cell electronics wired on a breadboard"><figcaption><span class="mono">Fig. 5</span>Braille cell electronics wired up on a breadboard for testing</figcaption></figure>
       </div>
     </div>
   </section>
