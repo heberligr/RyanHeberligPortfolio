@@ -673,10 +673,10 @@
     var state = {
       q: params.get('q') || '',
       cat: params.get('category') || 'all',
-      sort: params.get('sort') || store.get('projectSort') || 'featured'
+      sort: params.get('sort') || store.get('projectSort') || 'newest'
     };
     if (!chips.some(function (c) { return c.getAttribute('data-filter') === state.cat; })) state.cat = 'all';
-    if (!sortSelect.querySelector('option[value="' + state.sort + '"]')) state.sort = 'featured';
+    if (!sortSelect.querySelector('option[value="' + state.sort + '"]')) state.sort = 'newest';
     searchInput.value = state.q;
     sortSelect.value = state.sort;
 
@@ -684,7 +684,7 @@
       var p = new URLSearchParams();
       if (state.q) p.set('q', state.q);
       if (state.cat !== 'all') p.set('category', state.cat);
-      if (state.sort !== 'featured') p.set('sort', state.sort);
+      if (state.sort !== 'newest') p.set('sort', state.sort);
       var qs = p.toString();
       try { history.replaceState(null, '', window.location.pathname + (qs ? '?' + qs : '')); } catch (e) { /* file:// */ }
     }
