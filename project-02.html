@@ -47,7 +47,7 @@
       <p class="mono crumbs"><a href="projects.html">← Projects</a> &nbsp;/&nbsp; Project 03</p>
       <h1>Tactility — Refreshable Braille E-Reader</h1>
       <p class="sub">A low-cost device that translates PDF text into refreshable Braille, letting a reader feel one line at a time instead of relying on a fixed embossed page.</p>
-      <div class="spec"><div><span class="mono">Role</span><div class="v">Hardware Team Member</div></div><div><span class="mono">Team</span><div class="v">Forge Product Lab · 6 people</div></div><div><span class="mono">Tools</span><div class="v">Onshape · FDM &amp; SLA · Arduino</div></div><div><span class="mono">Date</span><div class="v">Feb – Apr 2026</div></div></div>
+      <div class="spec"><div><span class="mono">Role</span><div class="v">Owner, Braille Cell Actuation</div></div><div><span class="mono">Team</span><div class="v">Forge Product Lab · 6 people</div></div><div><span class="mono">Tools</span><div class="v">Onshape · FDM &amp; SLA · Arduino</div></div><div><span class="mono">Date</span><div class="v">Feb – Apr 2026</div></div></div>
     </div>
   </section>
 
@@ -70,13 +70,23 @@
     </div>
   </section>
 
-  <!-- OVERVIEW: free-form write-up. Keep paragraphs short. -->
+  <!-- SYSTEM: the full product, before my part of it -->
   <section class="sec sec--tight">
     <div class="wrap">
-      <div class="sec-head"><span class="mono">01</span><h2>Overview</h2><span class="dim"></span></div>
+      <div class="sec-head"><span class="mono">01</span><h2>System</h2><span class="dim"></span><span class="mono">Full product</span></div>
       <div class="prose prose--center">
         <p>Standard Braille books and displays are expensive and bulky, and commercial refreshable displays actuate each dot individually — precision electronics too small, and too costly, to fit on a limited budget. Our goal as a six-person hardware team on Forge, a student product-design team, was to design a lower-cost refreshable display that could take a PDF, translate the text to Braille, and physically render it one line at a time.</p>
-        <p>The mechanism I designed shifts the size problem instead of solving it head-on: rather than squeezing individual actuators behind every dot, I moved the size constraint into the gaps between letters, keeping each dot at the true 1.5 mm Braille standard. The actuation itself works like a door lock — inserting a key bumps pins to different heights based on the key's geometry. I applied that same idea to a Braille cell, using two N20 DC motor-driven “keys” (one per column) to shift the pins into the correct pattern for any letter, number, or symbol in the Braille alphabet.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MY SUBSYSTEM -->
+  <section class="sec sec--tight">
+    <div class="wrap">
+      <div class="sec-head"><span class="mono">02</span><h2>Braille Cell Actuation</h2><span class="dim"></span><span class="mono">My subsystem</span></div>
+      <div class="prose prose--center">
+        <p>My subsystem was the Braille cell actuation: the mechanism that raises and lowers each cell's pins to form characters. I fully owned it, designing every part of the mechanism myself, from the first concept through the final working prototype.</p>
+        <p>The mechanism shifts the size problem instead of solving it head-on: rather than squeezing individual actuators behind every dot, I moved the size constraint into the gaps between letters, keeping each dot at the true 1.5 mm Braille standard. The actuation itself works like a door lock — inserting a key bumps pins to different heights based on the key's geometry. I applied that same idea to a Braille cell, using two N20 DC motor-driven “keys” (one per column) to shift the pins into the correct pattern for any letter, number, or symbol in the Braille alphabet.</p>
         <p>Beyond the mechanical design, I organized our ME system meetings and led design reviews alongside our EE Chief, keeping the mechanical sub-team coordinated as the device came together.</p>
       </div>
     </div>
@@ -94,7 +104,7 @@
        ========================================================= -->
   <section class="sec sec--tight">
     <div class="wrap">
-      <div class="sec-head"><span class="mono">02</span><h2>Design iterations</h2><span class="dim"></span><span class="mono" data-tab-count>5 revisions</span></div>
+      <div class="sec-head"><span class="mono">03</span><h2>Design iterations</h2><span class="dim"></span><span class="mono" data-tab-count>5 revisions</span></div>
       <div class="seg" role="tablist" aria-label="Iterations to show" data-tabs>
         <button type="button" role="tab" id="tab-system" aria-controls="iter-system" aria-selected="true">Full system <span class="chip-count">5</span></button>
         <button type="button" role="tab" id="tab-pin" aria-controls="iter-pin" aria-selected="false" tabindex="-1">Pin <span class="chip-count">3</span></button>
@@ -116,9 +126,9 @@
       </div>
       <div class="timeline gallery-grid" id="iter-pin" role="tabpanel" aria-labelledby="tab-pin" data-tab-label="3 revisions" tabindex="0">
         <div class="step"><div class="dot"><span class="mono">Rev 1</span></div>
-          <figure><img loading="lazy" decoding="async" src="tactility-pin-r1.png" alt="CAD of the first Braille pin: a plain cylinder with a pointed tip"><figcaption><b>Proof of concept</b> A simple pin to prove out the six-pin layout. <span class="bad">✕ Prone to binding</span></figcaption></figure></div>
+          <figure><img loading="lazy" decoding="async" src="tactility-pin-r1.png" alt="CAD of the first Braille pin: a plain cylinder with a pointed tip"><figcaption><b>Proof of concept</b> A simple pin to prove out the six-pin layout. It rested directly on the key, so it sat partly raised even between cams, and its fine point was fragile and broke easily. <span class="bad">✕ Prone to binding</span> <span class="bad">✕ Never fully lowered</span> <span class="bad">✕ Fragile tip</span></figcaption></figure></div>
         <div class="step"><div class="dot"><span class="mono">Rev 2</span></div>
-          <figure><img loading="lazy" decoding="async" src="tactility-pin-r2.png" alt="CAD of the shortened, countersunk Braille pin"><figcaption><b>Shorter, countersunk pin</b> Shortened to reduce binding and countersunk into the housing so every pin travels its full stroke. <span class="good">✓ Full stroke every time</span></figcaption></figure></div>
+          <figure><img loading="lazy" decoding="async" src="tactility-pin-r2.png" alt="CAD of the shortened, countersunk Braille pin"><figcaption><b>Shorter, countersunk pin</b> Shortened to reduce binding and countersunk into the housing so every pin travels its full stroke. Nothing retained it, though, so a pin could work its way out of the device. <span class="good">✓ Full stroke every time</span> <span class="bad">✕ Not retained</span></figcaption></figure></div>
         <div class="step"><div class="dot"><span class="mono">Rev 3</span></div>
           <figure><img loading="lazy" decoding="async" src="tactility-pin-r3.png" alt="CAD of the final Braille pin with a locking collar"><figcaption><b>Captive pin</b> New geometry locks each pin inside the device so it can’t fall out. <span class="good">✓ Used in final prototype</span></figcaption></figure></div>
       </div>
@@ -164,7 +174,7 @@
        ========================================================= -->
   <section class="sec sec--tight">
     <div class="wrap">
-      <div class="sec-head"><span class="mono">03</span><h2>Gallery</h2><span class="dim"></span></div>
+      <div class="sec-head"><span class="mono">04</span><h2>Gallery</h2><span class="dim"></span></div>
       <div class="figs figs--4 gallery-grid">
         <figure><img loading="lazy" decoding="async" src="tactility-gallery-1.jpg" alt="3D-printed six-pin actuation mechanism prototype"><figcaption><span class="mono">Fig. 1</span>3D-printed six-pin actuation mechanism prototype</figcaption></figure>
         <figure><img loading="lazy" decoding="async" src="tactility-gallery-2.jpg" alt="Disassembled Braille cell with dummy 3D-printed components"><figcaption><span class="mono">Fig. 2</span>Disassembled cell with dummy 3D-printed components showing the internal actuation electronics</figcaption></figure>
