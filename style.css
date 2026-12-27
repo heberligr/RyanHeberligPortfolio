@@ -1267,6 +1267,9 @@ html:not(.js) .seg { display: none; }
    ------------------------------------------------------------- */
 .figs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .figs--4 { grid-template-columns: repeat(4, 1fr); }
+.figs--2 { grid-template-columns: repeat(2, 1fr); }
+.sub-figs { margin-top: 32px; }
+.figs--1 { grid-template-columns: 1fr; max-width: 960px; margin-left: auto; margin-right: auto; }
 .figs figure { margin: 0; }
 .figs img {
   width: 100%;

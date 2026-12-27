@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Affectrum Vault: Rotary Indexing Mechanism — Ryan Heberlig</title>
-  <meta name="description" content="Designing a compact, single-motor rotary mechanism that stores and presents individual pill doses for the travel unit of an app-connected pill dispenser.">
+  <title>Affectrum Vault — Ryan Heberlig</title>
+  <meta name="description" content="Affectrum Vault: the dose dispensing subsystem for the travel unit of an app-connected medication system, plus the main PCB mount.">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0B0D10">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">
-  <link rel="stylesheet" href="style.css?v=26">
+  <link rel="stylesheet" href="style.css?v=27">
 </head>
 <body data-page="projects" class="project-page">
 
@@ -45,37 +45,46 @@
   <section class="p-hero grid-paper">
     <div class="wrap">
       <p class="mono crumbs"><a href="projects.html">← Projects</a> &nbsp;/&nbsp; Project 06</p>
-      <h1>Affectrum Vault: Rotary Indexing Mechanism</h1>
-      <p class="sub">Designing a compact, single-motor rotary mechanism that stores and presents individual pill doses for the travel unit of an app-connected pill dispenser.</p>
-      <div class="spec"><div><span class="mono">Role</span><div class="v">Hardware Engineer</div></div><div><span class="mono">Team</span><div class="v">Generate Product Development Studio · Hardware</div></div><div><span class="mono">Status</span><div class="v">● In progress · Prototyping</div></div><div><span class="mono">Date</span><div class="v">Sep 2026 – Present</div></div></div>
-    </div>
-  </section>
-
-  <!-- MAIN PHOTO / DEMO VIDEO (one item with p-media--single; remove that class to put two side by side) -->
-  <section class="p-media p-media--single">
-    <div class="wrap">
-      <img loading="lazy" decoding="async" src="pill-hero.png" class="is-cad" alt="CAD render of the travel unit, showing the eight-compartment dose disk inside its housing">
+      <h1>Affectrum Vault</h1>
+      <p class="sub">A compact, single-motor rotary mechanism that stores, dispenses and tracks full pill doses for the travel unit of an app-connected medication system.</p>
+      <div class="spec"><div><span class="mono">Role</span><div class="v">Hardware Engineer</div></div><div><span class="mono">Team</span><div class="v">Generate Product Development Studio · Hardware</div></div><div><span class="mono">Status</span><div class="v">Complete</div></div><div><span class="mono">Date</span><div class="v">Sep – Dec 2026</div></div></div>
     </div>
   </section>
 
   <!-- =========================================================
        KEY NUMBERS + CHALLENGE / APPROACH / STATUS
-       (numbers are design targets, not test results)
        ========================================================= -->
   <section class="sec">
     <div class="wrap">
-      <div class="numbers"><div><div class="n">~90<small> mm</small></div><p>Target disk diameter</p></div><div><div class="n">8</div><p>Dose compartments, 1–4 pills each</p></div><div><div class="n">45°</div><p>Per index step, one compartment at a time</p></div><div><div class="n">0<small> W</small></div><p>Holding power required by the design</p></div></div>
-      <div class="par"><div><span class="mono">Challenge</span><h3>Small, steady, low-power</h3><p>Index a dose disk in repeatable 45° steps on a 7.4 V, 1 A battery budget, and keep it from slipping when the unit gets bumped around in a bag.</p></div><div><span class="mono">Approach</span><h3>A self-locking worm drive</h3><p>Worked through detents and a Geneva drive before recommending an N20 worm gearmotor, which holds the disk with no power and leaves a large torque margin.</p></div><div><span class="mono">Status</span><h3>Prototyping</h3><p>The mechanism is modeled parametrically in Onshape and now in prototyping. No test results yet.</p></div></div>
+      <div class="numbers"><div><div class="n">7</div><p>Full pre-sorted doses stored on the wheel</p></div><div><div class="n">51.4°</div><p>Per index step, one dose at a time</p></div><div><div class="n">1</div><p>Motor drives the whole mechanism</p></div><div><div class="n">0<small> W</small></div><p>Power needed to hold position</p></div></div>
+      <div class="par"><div><span class="mono">Challenge</span><h3>Small, steady, low-power</h3><p>Index a dose wheel in repeatable 51.4° steps on a 7.4 V, 1 A battery budget, and keep it from slipping when the unit gets bumped around in a bag.</p></div><div><span class="mono">Approach</span><h3>A self-locking worm drive</h3><p>Worked through detents and a Geneva drive before recommending an N20 worm gearmotor, which holds the wheel with no power and leaves a large torque margin.</p></div><div><span class="mono">Sensing</span><h3>Position and doses taken</h3><p>A hall-effect sensor references every stop to the wheel itself, and a load cell beneath it confirms when a dose is removed or loaded.</p></div></div>
     </div>
   </section>
 
-  <!-- OVERVIEW: free-form write-up. Keep paragraphs short. -->
+  <!-- SYSTEM: the full product, before my part of it -->
   <section class="sec sec--tight">
     <div class="wrap">
-      <div class="sec-head"><span class="mono">01</span><h2>Overview</h2><span class="dim"></span></div>
+      <div class="sec-head"><span class="mono">01</span><h2>System</h2><span class="dim"></span><span class="mono">Full product</span></div>
       <div class="prose prose--center">
-        <p>Generate, Northeastern's student product development studio, is developing Affectrum Vault, a connected pill dispenser with two parts: a home unit and a portable travel unit. I'm on the hardware team, designing the travel unit's mechanism.</p>
-        <p>The mechanism is a rotating disk of compartments, each holding a 1–4 pill dose. It indexes one compartment at a time to an access opening, where the user takes the dose. It has to do that with one motor, fit in a bag, run on a battery, and know whether pills are actually there.</p>
+        <p>Affectrum is a startup developing a medication management app, and partnered with Generate to build the hardware side of its platform: a connected system that stores, dispenses, and tracks doses for users at home and on the go.</p>
+        <p>The system consists of two units: a home unit for daily use and a compact travel unit for carrying medication away from home. Both dispense the correct dose at its scheduled time and record when it is taken, syncing with Affectrum's app, where users manage their schedules and track adherence.</p>
+      </div>
+      <div class="figs figs--1 gallery-grid sub-figs"><figure><img loading="lazy" decoding="async" src="pill-gallery-system.jpg" alt="The full Affectrum Vault system on a table: the home unit with its pill hoppers, display, knob and dispensing cup"><figcaption><span class="mono">Fig. 1</span>The full Affectrum Vault system</figcaption></figure></div>
+    </div>
+  </section>
+
+  <!-- MY SUBSYSTEM -->
+  <section class="sec sec--tight">
+    <div class="wrap">
+      <div class="sec-head"><span class="mono">02</span><h2>Dose Dispensing</h2><span class="dim"></span><span class="mono">My subsystem</span></div>
+      <div class="prose prose--center">
+        <p>The heart of the travel unit's dispensing subsystem is a rotating dose wheel, which stores seven full pre-sorted doses in individual compartments rather than single pills, so that each step delivers everything a user needs at that time. The wheel is printed in PLA and mounted on a shaft supported by a ball bearing, keeping rotation smooth and the assembly thin enough for a portable device.</p>
+        <p>It is driven by a self-locking worm gearmotor, which indexes the wheel 51.4° to the next compartment at each dose and holds it in place with no power, so doses stay secure while the unit is carried. Magnets on the wheel pass a hall-effect sensor at each position, referencing every stop to the wheel itself so position errors cannot build up over time.</p>
+        <p>A load cell beneath the wheel detects when a dose is removed, letting the system confirm it was taken and report it to the app. The same load cell also enables automated refilling from the home unit: by sensing which compartments are empty, it lets the home unit know where to deposit new doses, and confirms that each one has been loaded.</p>
+      </div>
+      <div class="figs figs--2 gallery-grid sub-figs">
+        <figure><img loading="lazy" decoding="async" src="pill-gallery-travel.jpg" alt="Assembled travel unit with the dose wheel visible under a clear lid, an access flap and a push button"><figcaption><span class="mono">Fig. 2</span>The assembled travel unit and its dose wheel</figcaption></figure>
+        <figure><img loading="lazy" decoding="async" src="pill-gallery-exploded.png" class="is-cad" alt="Labeled exploded CAD view of the travel unit: 1 rotary disk, 2 load cell cover plate, 3 fixed cover plate, 4 bearing, 5 PTFE washer, 6 E-clip, 7 TAL221 load cell, 8 fixed enclosure, 9 N20 worm gearmotor, 10 motor mount"><figcaption><span class="mono">Fig. 3</span>Labeled exploded view of the dispensing mechanism</figcaption></figure>
       </div>
     </div>
   </section>
@@ -87,7 +96,7 @@
        ========================================================= -->
   <section class="sec sec--tight">
     <div class="wrap">
-      <div class="sec-head"><span class="mono">02</span><h2>Key decision</h2><span class="dim"></span></div>
+      <div class="sec-head"><span class="mono">03</span><h2>Key decision</h2><span class="dim"></span></div>
       <article class="fixture">
         <div class="fixture-head"><span class="mono">Scope</span><h3>Dose-based design</h3><span class="good">✓ Adopted as the new scope</span></div>
         <div class="par"><div><span class="mono">Original scope</span><p>The travel unit was meant to dispense one pill at a time, sized for a single standard capsule. Most users take several pills per dose, so a one-pill mechanism would need to cycle repeatedly, and fixing one pill size would exclude many medications.</p></div><div><span class="mono">Recommendation</span><p>I recommended storing complete doses instead: each compartment holds a pre-sorted dose of 1–4 pills, and the disk presents one full dose per index.</p></div><div><span class="mono">Outcome</span><p>The team adopted this as the new scope. It handles mixed pill sizes, simplifies the mechanism to one move per dose, and makes the unit easier to scale to different regimens.</p></div></div>
@@ -101,13 +110,13 @@
        ========================================================= -->
   <section class="sec sec--tight">
     <div class="wrap">
-      <div class="sec-head"><span class="mono">03</span><h2>Requirements</h2><span class="dim"></span><span class="mono">5 requirements</span></div>
+      <div class="sec-head"><span class="mono">04</span><h2>Requirements</h2><span class="dim"></span><span class="mono">5 requirements</span></div>
       <ul class="reqs">
-        <li><span class="mono">Size</span><span class="v">Portable, with a disk about 90 mm across</span></li>
+        <li><span class="mono">Size</span><span class="v">Portable, thin enough to carry in a bag</span></li>
         <li><span class="mono">Power</span><span class="v">Battery powered: 7.4 V, at most 1 A per phase</span></li>
-        <li><span class="mono">Indexing</span><span class="v">Repeatable discrete steps: 45° for 8 compartments</span></li>
+        <li><span class="mono">Indexing</span><span class="v">Repeatable discrete steps: 51.4° for 7 doses</span></li>
         <li><span class="mono">Holding</span><span class="v">Holds position against bumps in a bag, using no power</span></li>
-        <li><span class="mono">Sensing</span><span class="v">Detects whether pills are present at the opening</span></li>
+        <li><span class="mono">Sensing</span><span class="v">Detects when a dose is removed or loaded</span></li>
       </ul>
     </div>
   </section>
@@ -119,7 +128,7 @@
        ========================================================= -->
   <section class="sec sec--tight">
     <div class="wrap">
-      <div class="sec-head"><span class="mono">04</span><h2>Design approach</h2><span class="dim"></span><span class="mono">5 steps</span></div>
+      <div class="sec-head"><span class="mono">05</span><h2>Design approach</h2><span class="dim"></span><span class="mono">5 steps</span></div>
       <div class="fixtures">
         <article class="fixture">
           <div class="fixture-head"><span class="mono">Step 1</span><h3>BLDC starting point</h3><span class="bad">✕ Can't hold unpowered</span></div>
@@ -138,9 +147,23 @@
           <p class="prose">Once the BLDC needed its own gearbox, driver, encoder, and lock, those additions outweighed its benefits. I recommended a self-locking N20 worm gearmotor instead: it holds with no power, has a 10x+ torque margin, and is the thinnest of the options. Magnets and a hall sensor mark each position, so indexing errors can't accumulate from step to step.</p>
         </article>
         <article class="fixture">
-          <div class="fixture-head"><span class="mono">Step 5</span><h3>Mechanical and sensing</h3><span class="neutral">→ Prototyping now</span></div>
-          <p class="prose">The disk and shaft are printed in PLA and run on a 6800 bearing, with an E-clip holding the shaft in place and a PTFE floor under the disk to cut friction. A TAL221 load cell with an overload stop sits at the opening to detect pills. The whole mechanism is modeled parametrically in Onshape.</p>
+          <div class="fixture-head"><span class="mono">Step 5</span><h3>Mechanical and sensing</h3><span class="good">✓ Built</span></div>
+          <p class="prose">The wheel and shaft are printed in PLA and run on a 6800 bearing, with an E-clip holding the shaft in place and a PTFE washer under the wheel to cut friction. A TAL221 load cell with an overload stop sits beneath the wheel to detect doses being removed or loaded. The whole mechanism is modeled parametrically in Onshape.</p>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- MY SECOND PART: PCB MOUNT -->
+  <section class="sec sec--tight">
+    <div class="wrap">
+      <div class="sec-head"><span class="mono">06</span><h2>PCB Mount</h2><span class="dim"></span><span class="mono">My part</span></div>
+      <div class="prose prose--center">
+        <p>I also designed the mount that holds the system's main PCB. It attaches vertically to the aluminum extrusion on the right side of the home unit's main enclosure.</p>
+      </div>
+      <div class="figs figs--2 gallery-grid sub-figs">
+        <figure><img loading="lazy" decoding="async" src="pill-pcb-mount.png" class="is-cad" alt="CAD render of the PCB mount: a printed tray with mounting tabs holding the main circuit board and its screw terminals"><figcaption><span class="mono">Fig. 4</span>The PCB mount with the board installed</figcaption></figure>
+        <figure><img loading="lazy" decoding="async" src="pill-pcb-in-housing.png" class="is-cad" alt="CAD view of the full system with the PCB mount outlined in red, attached vertically to the extrusion on the right side of the main enclosure"><figcaption><span class="mono">Fig. 5</span>The PCB mount (outlined) inside the main enclosure</figcaption></figure>
       </div>
     </div>
   </section>
@@ -148,7 +171,7 @@
   <!-- SKILLS -->
   <section class="sec sec--tight">
     <div class="wrap">
-      <div class="sec-head"><span class="mono">05</span><h2>Skills</h2><span class="dim"></span></div>
+      <div class="sec-head"><span class="mono">07</span><h2>Skills</h2><span class="dim"></span></div>
       <ul class="tags"><li>Mechanism Design</li><li>Torque &amp; FOS Analysis</li><li>Motor Selection</li><li>Gear Design</li><li>Design for FDM Printing</li><li>Bearing &amp; Shaft Design</li><li>Sensor Integration (Hall Effect, Load Cell)</li><li>Onshape</li></ul>
     </div>
   </section>
@@ -160,21 +183,11 @@
        ========================================================= -->
   <section class="sec sec--tight">
     <div class="wrap">
-      <div class="sec-head"><span class="mono">06</span><h2>Gallery</h2><span class="dim"></span></div>
+      <div class="sec-head"><span class="mono">08</span><h2>Gallery</h2><span class="dim"></span></div>
       <div class="figs gallery-grid">
-        <figure><img loading="lazy" decoding="async" src="pill-gallery-housing.png" class="is-cad" alt="CAD render of the housing with the motor mount on top and mounting tabs around the edge"><figcaption><span class="mono">Fig. 1</span>CAD render of the housing and motor mount</figcaption></figure>
-        <figure><img loading="lazy" decoding="async" src="pill-gallery-loadcell.png" class="is-cad" alt="CAD view of the housing floor showing the TAL221 load cell and the 6800 bearing at the center"><figcaption><span class="mono">Fig. 2</span>Load cell layout and the 6800 bearing at the shaft</figcaption></figure>
-        <figure><img loading="lazy" decoding="async" src="pill-prototype.jpg" alt="3D-printed eight-compartment dose disk seated in its housing, with sensor wiring leads"><figcaption><span class="mono">Fig. 3</span>Printed PLA dose disk in its housing</figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- NEXT STEPS -->
-  <section class="sec sec--tight">
-    <div class="wrap">
-      <div class="sec-head"><span class="mono">07</span><h2>Next steps</h2><span class="dim"></span></div>
-      <div class="prose prose--center">
-        <p>Next, I'll build the prototype and test it for indexing time, position repeatability, holding under vibration, and pill-detection reliability.</p>
+        <figure><img loading="lazy" decoding="async" src="pill-gallery-housing.png" class="is-cad" alt="CAD render of the housing with the motor mount on top and mounting tabs around the edge"><figcaption><span class="mono">Fig. 6</span>CAD render of the housing and motor mount</figcaption></figure>
+        <figure><img loading="lazy" decoding="async" src="pill-gallery-loadcell.png" class="is-cad" alt="CAD view of the housing floor showing the TAL221 load cell and the 6800 bearing at the center"><figcaption><span class="mono">Fig. 7</span>Load cell layout and the 6800 bearing at the shaft</figcaption></figure>
+        <figure><img loading="lazy" decoding="async" src="pill-prototype.jpg" alt="3D-printed dose wheel seated in its housing, with sensor wiring leads"><figcaption><span class="mono">Fig. 8</span>Printed PLA dose wheel in its housing</figcaption></figure>
       </div>
     </div>
   </section>
@@ -212,6 +225,6 @@
     </div>
   </footer>
 
-  <script src="main.js?v=26" defer></script>
+  <script src="main.js?v=27" defer></script>
 </body>
 </html>
