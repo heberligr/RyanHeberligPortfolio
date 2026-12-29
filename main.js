@@ -230,7 +230,7 @@
   });
 
   /* ---------- 6. Scroll reveal, count-up, charts ---------- */
-  var REVEAL = '.sec-head, .stat, .tile, .xp-row, .entry, .numbers > div, .par > div, .fixture, .figs figure, .step, .pager a, .chart, .spec';
+  var REVEAL = '.sec-head, .tile, .xp-row, .entry, .numbers > div, .par > div, .fixture, .figs figure, .step, .pager a, .chart, .spec';
   var canAnimate = 'IntersectionObserver' in window && !reduceMotion.matches;
 
   function countUp(el) {
